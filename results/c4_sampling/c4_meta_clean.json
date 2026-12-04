@@ -1,0 +1,19 @@
+{
+ "tag": "clean",
+ "apply_filters": true,
+ "filter_stats": {
+  "scanned": 1398154,
+  "kept": 1200000,
+  "drop_length": 81596,
+  "drop_repeat_word_tgt": 6519,
+  "drop_low_overlap": 72362,
+  "drop_punct_run_tgt": 15366,
+  "drop_markup_src": 8873,
+  "drop_identical": 8366,
+  "drop_markup_tgt": 1725,
+  "drop_len_diff": 2195,
+  "drop_mojibake_src": 900,
+  "drop_mojibake_tgt": 198,
+  "drop_nonascii_tgt": 54
+ }
+}

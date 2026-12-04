@@ -1,0 +1,9 @@
+{
+ "written": "2026-12-04, after the C3 sheet was validated and BEFORE the analysis was rerun with it",
+ "event": "third external sheet (C3) returned on 2026-12-04, within the 2026-12-10 window of ANALYSIS_ADDENDUM_3_2026-12-04.json",
+ "file": "filled/HumanEval2_rater_C3.xlsx (sha256 2309b672fd8b2fef70f680bc1d2e8e2cba93346fa8cac3c0ec0c23214534035d)",
+ "validation": "tools/read_he2_sheet.py against blank_sheets/HumanEval2_rater_C.xlsx: 167 items, sentences identical to the blank sheet, all answers valid, no problems (better 1/2/same = 80/80/7, meaning yes/no = 155/12, 5 comments); file differs from C1 and C2; raw agreement without the key: C1-C3 73.1% / 76.0%, C2-C3 77.2% / 68.3% (better / meaning)",
+ "rater": "external lecturer, not involved in the study (confirmed by the corresponding author, 2026-12-04); name field left blank on the sheet",
+ "decision": "included as pre-specified in addendum 3; the three-rater analysis replaces the two-rater one",
+ "amended": "2026-12-04, after the rerun: only the 'rater' field was corrected (it had stated the role as confirmed, which it was not yet); no analysis-relevant field changed; later the same day the corresponding author confirmed the role"
+}

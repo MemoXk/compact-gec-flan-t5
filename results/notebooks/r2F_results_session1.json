@@ -1,0 +1,814 @@
+{
+ "wi_essay_split": {
+  "pairs": 34308,
+  "essays": 3000,
+  "holdout_essays": 150,
+  "holdout_pairs": 1623,
+  "train_pairs": 32314,
+  "train_pairs_dropped_as_source_duplicates": 371,
+  "holdout_by_band": {
+   "A": {
+    "essays": 65,
+    "pairs": 519
+   },
+   "B": {
+    "essays": 50,
+    "pairs": 614
+   },
+   "C": {
+    "essays": 35,
+    "pairs": 490
+   }
+  },
+  "budget_train_pairs": {
+   "25": 8094,
+   "50": 16271
+  },
+  "rule": "5% of the essays of each band (seed 42); holdout essays and holdout source sentences excluded from training"
+ },
+ "nplus_data": {
+  "method": "exact reconstruction (seed 55 sample, seed 49 shuffle)",
+  "rows": 1322500,
+  "rows_changed": 172500,
+  "identity_rows_in_primary": 172500,
+  "identity_rows_in_nplus": 0
+ },
+ "train|nplus_s1": {
+  "stage": 1,
+  "gate": false,
+  "train_rows": 1322500,
+  "steps": 10333,
+  "planned_steps": 10333,
+  "global_batch": 128,
+  "micro_batch": 16,
+  "grad_accum": 4,
+  "warmup_steps": 619,
+  "train_seconds": 12963.7,
+  "examples_per_s": 102.02,
+  "train_loss": 4.6886925157868,
+  "best_checkpoint": "/kaggle/working/ck_nplus_s1/checkpoint-10333",
+  "best_eval_loss": 4.02711820602417,
+  "train_eval_loss_ratio": 1.163257314133355,
+  "median_grad_norm": 0.9014967083930969
+ },
+ "eval|nplus_stage1": {
+  "c4|ref1_taunone": {
+   "P": 0.4654986199447978,
+   "R": 0.21578771695594126,
+   "F05": 0.37801122631948236,
+   "TP": 3879,
+   "FP": 4454,
+   "FN": 14097,
+   "perfect": 7.46,
+   "improved": 34.38,
+   "unchanged": 24.66,
+   "lateral": 15.18,
+   "harm": 18.32,
+   "edited_pct": 75.34
+  },
+  "c4|ref1_tau0.0": {
+   "P": 0.5039921557641126,
+   "R": 0.20015576323987538,
+   "F05": 0.38661566233989514,
+   "TP": 3598,
+   "FP": 3541,
+   "FN": 14378,
+   "perfect": 7.34,
+   "improved": 32.88,
+   "unchanged": 33.08,
+   "lateral": 13.38,
+   "harm": 13.32,
+   "edited_pct": 66.92
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1158,
+   "FP": 2219,
+   "FN": 6303,
+   "P": 0.3429,
+   "R": 0.1552,
+   "F05": 0.2761
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1033,
+   "FP": 1711,
+   "FN": 6428,
+   "P": 0.3765,
+   "R": 0.1385,
+   "F05": 0.2801
+  },
+  "conll|ref1_taunone": {
+   "P": 0.5701,
+   "R": 0.2418,
+   "F05": 0.4484
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.6227,
+   "R": 0.2256,
+   "F05": 0.4605
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.499694,
+   "std": 0.007605,
+   "ci95": "(0.485,0.515)"
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.492366,
+   "std": 0.007721,
+   "ci95": "(0.477,0.507)"
+  }
+ },
+ "done|s1_nplus": true,
+ "train|nplus_e42": {
+  "stage": 2,
+  "gate": false,
+  "train_rows": 32314,
+  "steps": 1515,
+  "planned_steps": 1515,
+  "global_batch": 64,
+  "micro_batch": 16,
+  "grad_accum": 2,
+  "warmup_steps": 90,
+  "train_seconds": 892.5,
+  "examples_per_s": 108.62,
+  "train_loss": 3.523986292672236,
+  "best_checkpoint": "/kaggle/working/ck_nplus_e42/checkpoint-1515",
+  "best_eval_loss": 3.4178049564361572,
+  "train_eval_loss_ratio": 1.0445424635907183,
+  "median_grad_norm": 0.8292917609214783
+ },
+ "tau|nplus_e42": {
+  "tau": 0.0,
+  "curve": {
+   "None": 0.452,
+   "0.0": 0.4652,
+   "0.02": 0.4621,
+   "0.05": 0.4418,
+   "0.1": 0.3729,
+   "0.15": 0.3183,
+   "0.2": 0.2383,
+   "0.3": 0.1455,
+   "0.5": 0.0274
+  }
+ },
+ "eval|nplus_e42": {
+  "c4|ref1_tau0.0": {
+   "P": 0.4594594594594595,
+   "R": 0.1371272808188696,
+   "F05": 0.31253169692666605,
+   "TP": 2465,
+   "FP": 2900,
+   "FN": 15511,
+   "perfect": 4.08,
+   "improved": 26.72,
+   "unchanged": 43.66,
+   "lateral": 11.72,
+   "harm": 13.82,
+   "edited_pct": 56.34
+  },
+  "c4|ref1_taunone": {
+   "P": 0.4094703293367734,
+   "R": 0.15008900756564308,
+   "F05": 0.3042948660110079,
+   "TP": 2698,
+   "FP": 3891,
+   "FN": 15278,
+   "perfect": 4.24,
+   "improved": 28.18,
+   "unchanged": 34.2,
+   "lateral": 13.56,
+   "harm": 19.82,
+   "edited_pct": 65.8
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1820,
+   "FP": 1572,
+   "FN": 5641,
+   "P": 0.5366,
+   "R": 0.2439,
+   "F05": 0.4327
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1968,
+   "FP": 2012,
+   "FN": 5493,
+   "P": 0.4945,
+   "R": 0.2638,
+   "F05": 0.4209
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.6701,
+   "R": 0.2882,
+   "F05": 0.5297
+  },
+  "conll|ref1_taunone": {
+   "P": 0.6338,
+   "R": 0.3029,
+   "F05": 0.5201
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.535227,
+   "std": 0.008345,
+   "ci95": "(0.519,0.552)"
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.537769,
+   "std": 0.00821,
+   "ci95": "(0.522,0.554)"
+  }
+ },
+ "done|s2_nplus_s42": true,
+ "train|nplus_e1337": {
+  "stage": 2,
+  "gate": false,
+  "train_rows": 32314,
+  "steps": 1515,
+  "planned_steps": 1515,
+  "global_batch": 64,
+  "micro_batch": 16,
+  "grad_accum": 2,
+  "warmup_steps": 90,
+  "train_seconds": 905.2,
+  "examples_per_s": 107.09,
+  "train_loss": 3.523266546167556,
+  "best_checkpoint": "/kaggle/working/ck_nplus_e1337/checkpoint-1515",
+  "best_eval_loss": 3.416425943374634,
+  "train_eval_loss_ratio": 1.0438805799527509,
+  "median_grad_norm": 0.8690768182277679
+ },
+ "tau|nplus_e1337": {
+  "tau": 0.0,
+  "curve": {
+   "None": 0.4487,
+   "0.0": 0.4639,
+   "0.02": 0.4602,
+   "0.05": 0.4398,
+   "0.1": 0.3765,
+   "0.15": 0.3124,
+   "0.2": 0.2373,
+   "0.3": 0.1464,
+   "0.5": 0.0289
+  }
+ },
+ "eval|nplus_e1337": {
+  "c4|ref1_tau0.0": {
+   "P": 0.46055045871559636,
+   "R": 0.13963061860258122,
+   "F05": 0.315516894609815,
+   "TP": 2510,
+   "FP": 2940,
+   "FN": 15466,
+   "perfect": 4.24,
+   "improved": 26.78,
+   "unchanged": 42.78,
+   "lateral": 12.22,
+   "harm": 13.98,
+   "edited_pct": 57.22
+  },
+  "c4|ref1_taunone": {
+   "P": 0.409260642270351,
+   "R": 0.15242545616377393,
+   "F05": 0.3061042094914649,
+   "TP": 2740,
+   "FP": 3955,
+   "FN": 15236,
+   "perfect": 4.38,
+   "improved": 28.26,
+   "unchanged": 33.3,
+   "lateral": 14.06,
+   "harm": 20.0,
+   "edited_pct": 66.7
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1844,
+   "FP": 1621,
+   "FN": 5617,
+   "P": 0.5322,
+   "R": 0.2472,
+   "F05": 0.4324
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1980,
+   "FP": 2045,
+   "FN": 5481,
+   "P": 0.4919,
+   "R": 0.2654,
+   "F05": 0.4202
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.6654,
+   "R": 0.2905,
+   "F05": 0.5289
+  },
+  "conll|ref1_taunone": {
+   "P": 0.6343,
+   "R": 0.3065,
+   "F05": 0.5225
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.536473,
+   "std": 0.008349,
+   "ci95": "(0.520,0.553)"
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.538629,
+   "std": 0.008233,
+   "ci95": "(0.522,0.555)"
+  }
+ },
+ "done|s2_nplus_s1337": true,
+ "train|nplus_e2024": {
+  "stage": 2,
+  "gate": false,
+  "train_rows": 32314,
+  "steps": 1515,
+  "planned_steps": 1515,
+  "global_batch": 64,
+  "micro_batch": 16,
+  "grad_accum": 2,
+  "warmup_steps": 90,
+  "train_seconds": 889.8,
+  "examples_per_s": 108.94,
+  "train_loss": 3.5239864311595954,
+  "best_checkpoint": "/kaggle/working/ck_nplus_e2024/checkpoint-1010",
+  "best_eval_loss": 3.4181265830993652,
+  "train_eval_loss_ratio": 1.0457304837835197,
+  "median_grad_norm": 0.881352037191391
+ },
+ "tau|nplus_e2024": {
+  "tau": 0.0,
+  "curve": {
+   "None": 0.4511,
+   "0.0": 0.4625,
+   "0.02": 0.4617,
+   "0.05": 0.4421,
+   "0.1": 0.3742,
+   "0.15": 0.3069,
+   "0.2": 0.241,
+   "0.3": 0.1411,
+   "0.5": 0.0289
+  }
+ },
+ "eval|nplus_e2024": {
+  "c4|ref1_tau0.0": {
+   "P": 0.4605263157894737,
+   "R": 0.14213395638629284,
+   "F05": 0.3180392352121091,
+   "TP": 2555,
+   "FP": 2993,
+   "FN": 15421,
+   "perfect": 4.22,
+   "improved": 27.14,
+   "unchanged": 42.62,
+   "lateral": 11.9,
+   "harm": 14.12,
+   "edited_pct": 57.38
+  },
+  "c4|ref1_taunone": {
+   "P": 0.4110718492343934,
+   "R": 0.155318202047174,
+   "F05": 0.30923267765373025,
+   "TP": 2792,
+   "FP": 4000,
+   "FN": 15184,
+   "perfect": 4.36,
+   "improved": 28.56,
+   "unchanged": 33.1,
+   "lateral": 13.92,
+   "harm": 20.06,
+   "edited_pct": 66.9
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1834,
+   "FP": 1580,
+   "FN": 5627,
+   "P": 0.5372,
+   "R": 0.2458,
+   "F05": 0.4342
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1988,
+   "FP": 2021,
+   "FN": 5473,
+   "P": 0.4959,
+   "R": 0.2665,
+   "F05": 0.423
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.6676,
+   "R": 0.294,
+   "F05": 0.5323
+  },
+  "conll|ref1_taunone": {
+   "P": 0.6308,
+   "R": 0.3089,
+   "F05": 0.522
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.536152,
+   "std": 0.008344,
+   "ci95": "(0.520,0.553)"
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.539249,
+   "std": 0.00824,
+   "ci95": "(0.523,0.555)"
+  }
+ },
+ "done|s2_nplus_s2024": true,
+ "train|final_curve25_s1337": {
+  "stage": 2,
+  "gate": false,
+  "train_rows": 8094,
+  "steps": 381,
+  "planned_steps": 381,
+  "global_batch": 64,
+  "micro_batch": 16,
+  "grad_accum": 2,
+  "warmup_steps": 22,
+  "train_seconds": 244.5,
+  "examples_per_s": 99.3,
+  "train_loss": 3.580606395491152,
+  "best_checkpoint": "/kaggle/working/ck_final_curve25_s1337/checkpoint-381",
+  "best_eval_loss": 3.4713518619537354,
+  "train_eval_loss_ratio": 1.0506893691506909,
+  "median_grad_norm": 0.8758272528648376
+ },
+ "tau|final_curve25_s1337": {
+  "tau": 0.0,
+  "curve": {
+   "None": 0.4035,
+   "0.0": 0.4133,
+   "0.02": 0.3897,
+   "0.05": 0.3519,
+   "0.1": 0.2683,
+   "0.15": 0.2076,
+   "0.2": 0.1517,
+   "0.3": 0.0551,
+   "0.5": 0.0162
+  }
+ },
+ "eval|final_curve25_s1337": {
+  "c4|ref1_tau0.0": {
+   "P": 0.49890782000873746,
+   "R": 0.12705829995549622,
+   "F05": 0.3147045855379189,
+   "TP": 2284,
+   "FP": 2294,
+   "FN": 15692,
+   "perfect": 4.22,
+   "improved": 25.82,
+   "unchanged": 48.52,
+   "lateral": 11.08,
+   "harm": 10.36,
+   "edited_pct": 51.48
+  },
+  "c4|ref1_taunone": {
+   "P": 0.4399723613750216,
+   "R": 0.14168891855807744,
+   "F05": 0.30961295341826317,
+   "TP": 2547,
+   "FP": 3242,
+   "FN": 15429,
+   "perfect": 4.38,
+   "improved": 27.56,
+   "unchanged": 38.44,
+   "lateral": 13.2,
+   "harm": 16.42,
+   "edited_pct": 61.56
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1366,
+   "FP": 1195,
+   "FN": 6095,
+   "P": 0.5334,
+   "R": 0.1831,
+   "F05": 0.3858
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1540,
+   "FP": 1700,
+   "FN": 5921,
+   "P": 0.4753,
+   "R": 0.2064,
+   "F05": 0.3771
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.6884,
+   "R": 0.236,
+   "F05": 0.4976
+  },
+  "conll|ref1_taunone": {
+   "P": 0.6329,
+   "R": 0.25,
+   "F05": 0.4845
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.518513,
+   "std": 0.008184,
+   "ci95": "(0.502,0.535)"
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.522873,
+   "std": 0.008092,
+   "ci95": "(0.507,0.539)"
+  }
+ },
+ "done|curve25_s1337": true,
+ "train|final_curve25_s2024": {
+  "stage": 2,
+  "gate": false,
+  "train_rows": 8094,
+  "steps": 381,
+  "planned_steps": 381,
+  "global_batch": 64,
+  "micro_batch": 16,
+  "grad_accum": 2,
+  "warmup_steps": 22,
+  "train_seconds": 244.4,
+  "examples_per_s": 99.36,
+  "train_loss": 3.58246728691842,
+  "best_checkpoint": "/kaggle/working/ck_final_curve25_s2024/checkpoint-381",
+  "best_eval_loss": 3.469801425933838,
+  "train_eval_loss_ratio": 1.0509097595309087,
+  "median_grad_norm": 0.8889821171760559
+ },
+ "tau|final_curve25_s2024": {
+  "tau": 0.0,
+  "curve": {
+   "None": 0.4,
+   "0.0": 0.4115,
+   "0.02": 0.3855,
+   "0.05": 0.354,
+   "0.1": 0.2639,
+   "0.15": 0.2019,
+   "0.2": 0.1545,
+   "0.3": 0.0478,
+   "0.5": 0.0131
+  }
+ },
+ "eval|final_curve25_s2024": {
+  "c4|ref1_tau0.0": {
+   "P": 0.5016329196603527,
+   "R": 0.12817089452603472,
+   "F05": 0.3169362826015187,
+   "TP": 2304,
+   "FP": 2289,
+   "FN": 15672,
+   "perfect": 4.24,
+   "improved": 25.82,
+   "unchanged": 48.68,
+   "lateral": 11.06,
+   "harm": 10.2,
+   "edited_pct": 51.32
+  },
+  "c4|ref1_taunone": {
+   "P": 0.4417802311540452,
+   "R": 0.1424677347574544,
+   "F05": 0.31107278204256156,
+   "TP": 2561,
+   "FP": 3236,
+   "FN": 15415,
+   "perfect": 4.4,
+   "improved": 27.52,
+   "unchanged": 38.54,
+   "lateral": 13.26,
+   "harm": 16.28,
+   "edited_pct": 61.46
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1375,
+   "FP": 1183,
+   "FN": 6086,
+   "P": 0.5375,
+   "R": 0.1843,
+   "F05": 0.3886
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1536,
+   "FP": 1668,
+   "FN": 5925,
+   "P": 0.4794,
+   "R": 0.2059,
+   "F05": 0.3788
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.6873,
+   "R": 0.234,
+   "F05": 0.4953
+  },
+  "conll|ref1_taunone": {
+   "P": 0.634,
+   "R": 0.2466,
+   "F05": 0.4824
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.519451,
+   "std": 0.008186,
+   "ci95": "(0.503,0.535)"
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.523518,
+   "std": 0.008053,
+   "ci95": "(0.508,0.539)"
+  }
+ },
+ "done|curve25_s2024": true,
+ "train|final_curve50_s1337": {
+  "stage": 2,
+  "gate": false,
+  "train_rows": 16271,
+  "steps": 765,
+  "planned_steps": 765,
+  "global_batch": 64,
+  "micro_batch": 16,
+  "grad_accum": 2,
+  "warmup_steps": 45,
+  "train_seconds": 459.7,
+  "examples_per_s": 106.19,
+  "train_loss": 3.5492363873650046,
+  "best_checkpoint": "/kaggle/working/ck_final_curve50_s1337/checkpoint-765",
+  "best_eval_loss": 3.4457108974456787,
+  "train_eval_loss_ratio": 1.0442755176777552,
+  "median_grad_norm": 0.7792338728904724
+ },
+ "tau|final_curve50_s1337": {
+  "tau": 0.0,
+  "curve": {
+   "None": 0.4202,
+   "0.0": 0.4333,
+   "0.02": 0.4216,
+   "0.05": 0.3809,
+   "0.1": 0.3107,
+   "0.15": 0.2353,
+   "0.2": 0.1768,
+   "0.3": 0.0784,
+   "0.5": 0.0226
+  }
+ },
+ "eval|final_curve50_s1337": {
+  "c4|ref1_tau0.0": {
+   "P": 0.48707541123691517,
+   "R": 0.1268357810413885,
+   "F05": 0.3106267029972752,
+   "TP": 2280,
+   "FP": 2401,
+   "FN": 15696,
+   "perfect": 4.14,
+   "improved": 25.4,
+   "unchanged": 48.26,
+   "lateral": 11.32,
+   "harm": 10.88,
+   "edited_pct": 51.74
+  },
+  "c4|ref1_taunone": {
+   "P": 0.42949591280653954,
+   "R": 0.14029817534490432,
+   "F05": 0.30411923596372753,
+   "TP": 2522,
+   "FP": 3350,
+   "FN": 15454,
+   "perfect": 4.26,
+   "improved": 26.9,
+   "unchanged": 38.3,
+   "lateral": 13.4,
+   "harm": 17.14,
+   "edited_pct": 61.7
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1560,
+   "FP": 1322,
+   "FN": 5901,
+   "P": 0.5413,
+   "R": 0.2091,
+   "F05": 0.4108
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1718,
+   "FP": 1790,
+   "FN": 5743,
+   "P": 0.4897,
+   "R": 0.2303,
+   "F05": 0.3997
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.6757,
+   "R": 0.253,
+   "F05": 0.5064
+  },
+  "conll|ref1_taunone": {
+   "P": 0.6315,
+   "R": 0.2673,
+   "F05": 0.4962
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.526642,
+   "std": 0.008268,
+   "ci95": "(0.510,0.543)"
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.530404,
+   "std": 0.008135,
+   "ci95": "(0.514,0.546)"
+  }
+ },
+ "done|curve50_s1337": true,
+ "train|final_curve50_s2024": {
+  "stage": 2,
+  "gate": false,
+  "train_rows": 16271,
+  "steps": 765,
+  "planned_steps": 765,
+  "global_batch": 64,
+  "micro_batch": 16,
+  "grad_accum": 2,
+  "warmup_steps": 45,
+  "train_seconds": 457.7,
+  "examples_per_s": 106.66,
+  "train_loss": 3.549667458129085,
+  "best_checkpoint": "/kaggle/working/ck_final_curve50_s2024/checkpoint-765",
+  "best_eval_loss": 3.4482264518737793,
+  "train_eval_loss_ratio": 1.044692573808928,
+  "median_grad_norm": 0.7893301248550415
+ },
+ "tau|final_curve50_s2024": {
+  "tau": 0.0,
+  "curve": {
+   "None": 0.4235,
+   "0.0": 0.4352,
+   "0.02": 0.426,
+   "0.05": 0.382,
+   "0.1": 0.3196,
+   "0.15": 0.2458,
+   "0.2": 0.1848,
+   "0.3": 0.0789,
+   "0.5": 0.0242
+  }
+ },
+ "eval|final_curve50_s2024": {
+  "c4|ref1_tau0.0": {
+   "P": 0.4831986388770736,
+   "R": 0.12639074321317312,
+   "F05": 0.30882992605480647,
+   "TP": 2272,
+   "FP": 2430,
+   "FN": 15704,
+   "perfect": 4.08,
+   "improved": 25.26,
+   "unchanged": 47.9,
+   "lateral": 11.46,
+   "harm": 11.3,
+   "edited_pct": 52.1
+  },
+  "c4|ref1_taunone": {
+   "P": 0.42616033755274263,
+   "R": 0.1404650645304851,
+   "F05": 0.3029321431999232,
+   "TP": 2525,
+   "FP": 3400,
+   "FN": 15451,
+   "perfect": 4.22,
+   "improved": 27.0,
+   "unchanged": 37.66,
+   "lateral": 13.66,
+   "harm": 17.46,
+   "edited_pct": 62.34
+  },
+  "bea_dev|ref1_tau0.0": {
+   "TP": 1557,
+   "FP": 1334,
+   "FN": 5904,
+   "P": 0.5386,
+   "R": 0.2087,
+   "F05": 0.4092
+  },
+  "bea_dev|ref1_taunone": {
+   "TP": 1726,
+   "FP": 1795,
+   "FN": 5735,
+   "P": 0.4902,
+   "R": 0.2313,
+   "F05": 0.4006
+  },
+  "conll|ref1_tau0.0": {
+   "P": 0.677,
+   "R": 0.2583,
+   "F05": 0.5113
+  },
+  "conll|ref1_taunone": {
+   "P": 0.6346,
+   "R": 0.2733,
+   "F05": 0.5019
+  },
+  "jfleg|ref1_tau0.0": {
+   "GLEU": 0.526653,
+   "std": 0.008296,
+   "ci95": "(0.510,0.543)"
+  },
+  "jfleg|ref1_taunone": {
+   "GLEU": 0.529015,
+   "std": 0.008161,
+   "ci95": "(0.513,0.545)"
+  }
+ },
+ "done|curve50_s2024": true
+}

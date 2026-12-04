@@ -3,8 +3,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23326147.svg)](https://doi.org/10.5281/zenodo.23326147)
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.23326147 (all versions). Trained checkpoints:
-https://doi.org/10.5281/zenodo.23328228 (all versions; version 2 holds the checkpoints of the current paper,
-one archive per run of Table 2, listed in `results/run_manifest.json`).
+https://doi.org/10.5281/zenodo.23328228 (all versions; version 2 holds one archive per archived run of Table 1, listed
+in `results/run_manifest.json`).
 
 Code, configurations, data splits, system outputs, per-sentence edit counts and analysis results for
 
@@ -15,19 +15,26 @@ The paper asks which commonly added design choices change the accuracy of a 77M-
 trained on synthetic data (C4-200M) and 32,314 human-annotated learner pairs (W&I+LOCNESS). Every number in the paper
 can be traced to a file in this repository through `results/run_manifest.json`.
 
+**Version 1.2.0** (revision of the paper, round 4) adds: the matched-update identity control N+, three-seed budget
+curve, overlap-deduplicated stage 2 and the three-level overlap audit; GECToR as an efficient comparator; blind-test
+files and scores for every comparator; CTSEG scores; the BEA-2019 development threshold grid and deployment variants with
+saved outputs; the corrected BEA-2019 scorer (see *Corrections*) with blind-test scores before and after the correction;
+the per-rule C4 sampling counts; the essay-level bootstrap of every BEA-2019 development and CoNLL-2014 comparison; and
+the human-evaluation material of both rounds (round 2: three external raters and a comparator, `results/human_eval_round2/`).
+
 ## Repository map
 
 | Path | Contents |
 |---|---|
-| `notebooks/` | The Kaggle notebooks that produced the results. `R2_E_round3.ipynb` trains and evaluates every stage-2 run of the paper (three sessions), the extra stage-1 seed, the data-budget curve, CoEdIT-large and the latency measurements. `notebooks/earlier/` keeps earlier notebooks for provenance only. |
+| `notebooks/` | The Kaggle notebooks that produced the results. `R2_E_round3.ipynb` trains and evaluates the primary and no-identity stage-2 runs, the extra stage-1 seed, the first budget runs, CoEdIT-large and the latency measurements; `R2_F_round4.ipynb` (six sessions) the N+ control, the further budget seeds, the deduplicated runs, GECToR, the comparators' blind-test files, CTSEG and the deployment variants. `notebooks/earlier/` keeps earlier notebooks for provenance only. |
 | `generators/` | Scripts that generate the notebooks (`nb_common.py` holds shared cells). |
-| `configs/` | Training, decoding and baseline configurations and split definitions. |
-| `splits/` | C4-200M split indices for both samples, the 5,000-pair in-domain test subset and its 626 uncontaminated rows, the essay of every W&I+LOCNESS training sentence and the essay-level holdout. |
-| `outputs/<benchmark>/<system>.txt` | System outputs exactly as scored (one line per benchmark sentence, after the benchmark retokeniser). `outputs/manifest.json` lists them. |
-| `results/run_manifest.json` | For every table of the paper: the systems behind each row, the training runs behind each system (notebook, data, identity pairs, seeds, selected checkpoint, loss ratio, median gradient norm, selected threshold), the decoder, the output files and the per-sentence counts, and the scorer versions. |
+| `configs/` | Training, decoding and baseline configurations (including the Qwen prompt and exemplar rule) and split definitions. |
+| `splits/` | C4-200M split indices for both samples, the 5,000-pair in-domain test subset and its 626 uncontaminated rows, the essay of every W&I+LOCNESS training sentence, the essay-level holdout, the 417 training pairs removed for the deduplicated runs and the 4,295 BEA-2019 development rows without training overlap. |
+| `outputs/<benchmark>/<system>.txt` | System outputs exactly as scored (one line per benchmark sentence, after the benchmark retokeniser). `bea_test` holds the files as submitted to CodaBench after the round-4 correction, `bea_test_before_fix` the first submissions. `outputs/manifest.json` lists them. |
+| `results/run_manifest.json` | For every table of the paper: the systems behind each row, the training runs behind each system (notebook, data, identity pairs, seeds, selected checkpoint, loss ratio, selected threshold and holdout curve), the decoder, the output files, the per-sentence counts, the checkpoint archive and the scorer versions. |
 | `results/verified/verified_scores.json` | Output of `analysis/verify.py`: every score and every paired comparison of the paper. |
 | `results/per_sentence_counts/` | Per-sentence TP/FP/FN behind every edit-level score (written by `verify.py`). |
-| `results/` (other) | Notebook result files, trainer logs, official CodaBench results of the blind BEA-2019 test, overlap audits, human-evaluation key and judgments. |
+| `results/` (other) | Notebook result files (incl. CTSEG scores; no CTSEG text), trainer logs, official CodaBench results of the blind BEA-2019 test (before and after the correction), overlap audits, the essay-level bootstrap (`results/analysis/essay_bootstrap_r4.json`), C4 per-rule sampling counts, human-evaluation keys and judgments of both rounds (answers only). |
 | `analysis/verify.py` | Re-scores every output with the official scorers and recomputes all comparisons in `analysis/table_spec.json`. |
 | `analysis/provenance/` | The exact analysis and paper-building scripts (local paths masked). |
 | `third_party/m2scorer_py3/` | Python-3 port of the official MaxMatch (M2) scorer (GPL-2.0, see its LICENSE). |
@@ -38,12 +45,19 @@ can be traced to a file in this repository through `results/run_manifest.json`.
   on the essay-level W&I+LOCNESS split with three seeds; beam 5, length penalty 0.7, refinement, threshold tau = 0),
   with decoding variants `_no_threshold`, `_no_refinement`, `E/final_e42_tau*` and `E/final_e42_lp1.0`.
 * `E/nogate_e*`: the same without identity pairs; `E/noedit_s1337_*` and `E/clean_s1337_e1337`: the second stage-1 seed
-  pair; `E/final_curve{25,50}`: the learner-data budget curve.
+  pair; `E/final_curve{25,50}` and `F/final_curve{25,50}_s{1337,2024}`: the learner-data budget curve (three seeds).
+* `F/nplus_*`: the matched-update control N+ (stage 1 and three stage-2 seeds); `F/dedup_e*`: stage 2 without the 417
+  training pairs that match a BEA-2019 development or test sentence; `F/var_*`: seed-42 BEA-2019 development outputs
+  of the threshold grid and the deployment variants (greedy, greedy + tau, beam, beam + tau, primary).
 * `final_stage1*`, `nogate_stage1`, `clean_s1337`, `noisy_s42`, `noisy_s1337`: stage-1 models (identity-pair and
   filtering contrasts).
-* `baselines/*`: CoEdIT-large, gec-t5-small/base-clang8, Qwen2.5-1.5B-Instruct (0- and 4-shot).
+* `baselines/*`: CoEdIT-large, gec-t5-small/base-clang8, Qwen2.5-1.5B-Instruct (0- and 4-shot) and
+  GECToR (gotutiyan/gector-roberta-base-5k).
 * `round2/*`, `superseded/*`, `earlier_config/*`: systems of earlier versions of this work (see *Corrections*); they
-  are not used in the current paper.
+  are not used in the current paper, and their `bea_test` files predate the round-4 correction.
+
+CTSEG (Koyama et al., 2025) may not be redistributed: only its scores are released (in
+`results/notebooks/r2F_results_session5.json` and `results/analysis/F_analysis.json`); get the data from its authors.
 
 ## Verifying the paper's numbers
 
@@ -56,30 +70,43 @@ python analysis/verify.py --check    # re-scores all outputs, recomputes the com
 
 `verify.py` asserts that the per-sentence counts reproduce the official M2 totals. Comparisons are paired bootstraps
 over sentences (2,000 resamples, generator seeded by comparison name); a comparison with several seed pairs reports the
-mean paired difference, with 95% and 90% intervals, Holm-adjusted p within each table and the TOST p for a +/-0.01 F0.5
-margin. ERRANT scoring of all systems takes a few hours on one CPU core (`--only <system> ...` restricts the run;
-parallel runs share the cache in `.cache/`).
+mean paired difference, with 95% and 90% intervals, the two-sided p (and the add-one variant), Holm-adjusted p within
+each table and the TOST p for a +/-0.01 F0.5 margin. ERRANT scoring of all systems takes a few hours on one CPU core
+(`--only <system> ...` restricts the run; parallel runs share the cache in `.cache/`).
 
-The blind BEA-2019 test set cannot be scored locally. `results/bea19_test_codabench/E_primary/` holds the official
-CodaBench results of the three primary runs (submissions 1035236, 1035237, 1035238 to competition 10960; F0.5 59.25,
-59.76 and 59.53).
+The blind BEA-2019 test set cannot be scored locally. `results/bea19_test_codabench/round4_corrected/` holds the
+official CodaBench results (competition 10960) of every submitted file after the round-4 correction: primary system
+1069058-1069060 (F0.5 61.31, 61.78, 61.55), deduplicated runs 1069055-1069057, CoEdIT-large 1069054, gec-t5-base
+1069062, gec-t5-small 1069063, GECToR 1069064, Qwen2.5 4-shot 1069066. The first submissions are in
+`results/bea19_test_codabench/E_primary/` (primary: 1035236-1035238; F0.5 59.25, 59.76, 59.53) and
+`round4_first_submissions/`. Each file was produced with fixed settings and submitted once in each round.
 
 ## Reproducing the experiments
 
-All training ran on the free Kaggle tier (2 x NVIDIA T4), GPU T4 x2 and Internet on.
+All training ran on Kaggle (2 x NVIDIA T4), GPU T4 x2 and Internet on.
 
 | Notebook | What | Inputs | Time |
 |---|---|---|---|
 | `R2_A_cleaning_full_budget.ipynb` | stage-1 runs of the filtering contrast (filtered/unfiltered, seeds 42 and 1337) | Kaggle dataset `dariocioni/c4200m` | 2 sessions x ~7 h |
 | `R2_C_retrain_core.ipynb` | stage-1 models with (`final`) and without (`nogate`) identity pairs, seed 42 | `dariocioni/c4200m` | ~4 h per job |
 | `R2_E_round3.ipynb` | session 1: primary stage 2 x 3 seeds, CoEdIT-large, latency; session 2: no-identity stage 2 x 3 seeds, budget curve; session 3: second stage-1 seed pair | outputs of `R2_C` (and `R2_A` for session 3) | 3 sessions, < 12 h each |
+| `R2_F_round4.ipynb` | session 1: N+ and budget seeds; 2: deduplicated runs, comparators' blind-test files, threshold grid and deployment variants, C4 audit; 3: GECToR; 4: CTSEG ablation; 5: CTSEG with the corrected scorer; 6: BEA-2019 development variants with saved outputs | checkpoint record (Zenodo), `dariocioni/c4200m` | 6 sessions |
 | `R2_B_final_system_eval.ipynb` | Qwen2.5 and gec-t5 baselines (and decode factors of the earlier configuration) | earlier checkpoints | one session |
 
 Every training run in the paper uses the corrected loss normalisation; the ratio of training to validation loss is
-recorded for every run in `results/run_manifest.json` (1.04-1.17).
+recorded for every run in `results/run_manifest.json` (1.04-1.17). The stage-1 models of N', U and U' and the runs added
+in round 4 (N+, the further budget seeds, D) are not archived as checkpoints; they can be retrained with the notebooks,
+seeds and split indices.
 
 ## Corrections relative to earlier versions of this work
 
+* **BEA-2019 re-tokenisation (round 4).** Outputs are re-tokenised with spaCy before ERRANT scoring. spaCy also split
+  benchmark tokens that a system had left untouched ("'m" in "I 'm" became "' m"), which the scorer counted as edits.
+  `analysis/retok.py:restore_source_tokens` puts untouched source tokens back before scoring (it inverts the
+  re-tokenisation exactly on every BEA-2019 source); `verify.py` applies it to BEA-2019 development, the blind-test files
+  were corrected the same way and resubmitted once (`outputs/bea_test/`, scores above), and CTSEG was re-scored.
+  CoNLL-2014, JFLEG and the in-domain set use another tokeniser and are unaffected. Scores before the correction:
+  `results/analysis/*_before_tokfix.json` and `outputs/bea_test_before_fix/`.
 * **Loss normalisation.** The Kaggle image used for the earliest runs did not divide the training loss by the number
   of gradient-accumulation steps, so gradient clipping was active at almost every step. All runs in the paper were
   retrained with corrected normalisation; systems from the earlier configuration are kept under `outputs/earlier_config/`.
@@ -95,4 +122,5 @@ recorded for every run in `results/run_manifest.json` (1.04-1.17).
 ## Licences
 
 Code: MIT (`LICENSE`). Third-party M2 scorer: GPL-2.0. Data-derived files: see `LICENSE-DATA.md`. Benchmark sources
-and references are not redistributed; `analysis/get_data.py` downloads them from their official locations.
+and references (CoNLL-2014, W&I+LOCNESS, JFLEG, CTSEG) are not redistributed; `analysis/get_data.py` downloads the
+first three from their official locations.

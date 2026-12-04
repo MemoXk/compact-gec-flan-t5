@@ -53,7 +53,8 @@
   "bea_dev",
   "conll",
   "jfleg",
-  "bea_test"
+  "bea_test",
+  "bea_test_before_fix"
  ],
  "E/final_e42_no_threshold": [
   "c4",
@@ -84,7 +85,8 @@
   "bea_dev",
   "conll",
   "jfleg",
-  "bea_test"
+  "bea_test",
+  "bea_test_before_fix"
  ],
  "E/final_e1337_no_threshold": [
   "c4",
@@ -115,7 +117,8 @@
   "bea_dev",
   "conll",
   "jfleg",
-  "bea_test"
+  "bea_test",
+  "bea_test_before_fix"
  ],
  "E/final_e2024_no_threshold": [
   "c4",
@@ -203,7 +206,9 @@
  "baselines/coedit-large": [
   "bea_dev",
   "conll",
-  "jfleg"
+  "jfleg",
+  "bea_test",
+  "bea_test_before_fix"
  ],
  "final_stage1": [
   "c4",
@@ -286,16 +291,149 @@
  ],
  "baselines/qwen2.5-1.5b_fourshot": [
   "conll",
-  "bea_dev"
+  "bea_dev",
+  "bea_test",
+  "bea_test_before_fix"
  ],
  "baselines/gec-t5-small-clang8": [
   "conll",
   "bea_dev",
-  "jfleg"
+  "jfleg",
+  "bea_test",
+  "bea_test_before_fix"
  ],
  "baselines/gec-t5-base-clang8": [
   "conll",
   "bea_dev",
+  "jfleg",
+  "bea_test",
+  "bea_test_before_fix"
+ ],
+ "F/nplus_stage1": [
+  "c4",
+  "bea_dev",
+  "conll",
   "jfleg"
+ ],
+ "F/nplus_stage1_no_threshold": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "F/nplus_e42": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "F/dedup_e42": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg",
+  "bea_test",
+  "bea_test_before_fix"
+ ],
+ "F/nplus_e1337": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "F/dedup_e1337": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg",
+  "bea_test",
+  "bea_test_before_fix"
+ ],
+ "F/nplus_e2024": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "F/dedup_e2024": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg",
+  "bea_test",
+  "bea_test_before_fix"
+ ],
+ "F/final_curve25_s1337": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "F/final_curve25_s2024": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "F/final_curve50_s1337": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "F/final_curve50_s2024": [
+  "c4",
+  "bea_dev",
+  "conll",
+  "jfleg"
+ ],
+ "baselines/gector-roberta-base-5k": [
+  "bea_dev",
+  "conll",
+  "jfleg",
+  "bea_test",
+  "bea_test_before_fix"
+ ],
+ "F/var_grid_taunone": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.0": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.02": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.05": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.1": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.15": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.2": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.3": [
+  "bea_dev"
+ ],
+ "F/var_grid_tau0.5": [
+  "bea_dev"
+ ],
+ "F/var_greedy": [
+  "bea_dev"
+ ],
+ "F/var_greedy+tau0": [
+  "bea_dev"
+ ],
+ "F/var_beam": [
+  "bea_dev"
+ ],
+ "F/var_beam+tau0": [
+  "bea_dev"
+ ],
+ "F/var_beam+refine+tau0 (primary)": [
+  "bea_dev"
  ]
 }

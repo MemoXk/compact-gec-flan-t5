@@ -47,3 +47,25 @@ def detok(s):
 
 
 TOKENIZERS = {"spacy": spacy_tok, "spacy_nohyphen": spacy_nohyph_tok, "regex": regex_tok}
+
+
+def restore_source_tokens(src, hyp, tok=spacy_tok):
+    """Round-4 fix. spacy_tok does not reproduce the benchmark tokenisation of some SOURCE tokens (the source token "'m"
+    in "I 'm" becomes "' m", "I've" becomes "I 've"), so a system that leaves such a token untouched would receive a
+    spurious edit. Align the re-tokenised hypothesis with tok(src) and put back every source token whose pieces appear
+    unchanged at the aligned position. Inverts tok() exactly on every BEA-2019 dev/test source (tools/retok_fix.py)."""
+    import difflib
+    st = [(t, tok(t).split()) for t in src.split()]; flat, owner = [], []
+    for i, (t, ps) in enumerate(st):
+        for p in ps: flat.append(p); owner.append(i)
+    h = hyp.split(); out = []; j = 0; keep = {}
+    for a0, b0, n in difflib.SequenceMatcher(a=flat, b=h, autojunk=False).get_matching_blocks():
+        for k in range(n): keep[b0 + k] = (a0 + k, owner[a0 + k])
+    while j < len(h):
+        if j in keep:
+            a, i = keep[j]; t, ps = st[i]
+            if (a == 0 or owner[a - 1] != i) and len(ps) > 1 and t != " ".join(ps) and \
+                    all(keep.get(j + q, (None, None))[1] == i for q in range(len(ps))):
+                out.append(t); j += len(ps); continue
+        out.append(h[j]); j += 1
+    return " ".join(out)

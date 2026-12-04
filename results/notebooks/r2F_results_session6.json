@@ -1,0 +1,56 @@
+{
+ "wi_essay_split": {
+  "pairs": 34308,
+  "essays": 3000,
+  "holdout_essays": 150,
+  "holdout_pairs": 1623,
+  "train_pairs": 32314,
+  "train_pairs_dropped_as_source_duplicates": 371,
+  "holdout_by_band": {
+   "A": {
+    "essays": 65,
+    "pairs": 519
+   },
+   "B": {
+    "essays": 50,
+    "pairs": 614
+   },
+   "C": {
+    "essays": 35,
+    "pairs": 490
+   }
+  },
+  "budget_train_pairs": {
+   "25": 8094,
+   "50": 16271
+  },
+  "rule": "5% of the essays of each band (seed 42); holdout essays and holdout source sentences excluded from training"
+ },
+ "variants_bea|P_stage2_s42": {
+  "columns": [
+   "grid_taunone",
+   "grid_tau0.0",
+   "grid_tau0.02",
+   "grid_tau0.05",
+   "grid_tau0.1",
+   "grid_tau0.15",
+   "grid_tau0.2",
+   "grid_tau0.3",
+   "grid_tau0.5",
+   "greedy",
+   "greedy+tau0",
+   "beam",
+   "beam+tau0",
+   "beam+refine+tau0 (primary)"
+  ],
+  "primary_prefix_scoring": {
+   "TP": 1688,
+   "FP": 1398,
+   "FN": 5773,
+   "P": 0.547,
+   "R": 0.2262,
+   "F05": 0.4262
+  }
+ },
+ "done|variants_bea": true
+}

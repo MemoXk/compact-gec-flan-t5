@@ -6,3 +6,5 @@
 * `wi_holdout_essay_index.txt`: indices of the 1,623 pairs of the essay-level stage-2 holdout (5% of the essays of each band, seed 42; 150 essays). Training pairs whose source sentence also occurs in a held-out essay (371) are removed, leaving 32,314 training pairs.
 * `c4_test_subset_uncontaminated.txt`: row numbers (0-based) of the 626 in-domain test pairs that occur in neither C4 training split; the filtering contrast is scored in domain on these rows only.
 * `round2_wi_holdout_index_sentence_level.txt`: the superseded round-2 holdout (5% of unique source sentences); 1,704 of its 1,708 pairs came from essays that also supplied training pairs.
+* `bea_dev_nonoverlap_index.txt` (round 4): the 4,295 BEA-2019 development rows (0-based) with no exact, normalised or near-duplicate match among the 32,314 training sources (`results/analysis/overlap_audit_r4.json`).
+* `wi_train_drop_for_dedup.txt` (round 4): the 417 training pairs (indices in A+B+C M2 order) whose source matches a BEA-2019 development or test sentence; the deduplicated runs `F/dedup_e*` train on the other 31,897.

@@ -1,0 +1,79 @@
+{
+ "final_e42": {
+  "from": "round2_results/E/session1/bea19_test_submission_final_e42.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_final_e42_tokfix.zip",
+  "lines_changed": 118,
+  "split_clitics_before": 111,
+  "after": 1
+ },
+ "final_e1337": {
+  "from": "round2_results/E/session1/bea19_test_submission_final_e1337.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_final_e1337_tokfix.zip",
+  "lines_changed": 117,
+  "split_clitics_before": 111,
+  "after": 1
+ },
+ "final_e2024": {
+  "from": "round2_results/E/session1/bea19_test_submission_final_e2024.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_final_e2024_tokfix.zip",
+  "lines_changed": 117,
+  "split_clitics_before": 111,
+  "after": 1
+ },
+ "coedit-large": {
+  "from": "round2_results/F\\session2\\bea19_test_submission_coedit-large.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_coedit-large_tokfix.zip",
+  "lines_changed": 108,
+  "split_clitics_before": 98,
+  "after": 1
+ },
+ "dedup_e1337": {
+  "from": "round2_results/F\\session2\\bea19_test_submission_dedup_e1337.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_dedup_e1337_tokfix.zip",
+  "lines_changed": 117,
+  "split_clitics_before": 111,
+  "after": 1
+ },
+ "dedup_e2024": {
+  "from": "round2_results/F\\session2\\bea19_test_submission_dedup_e2024.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_dedup_e2024_tokfix.zip",
+  "lines_changed": 118,
+  "split_clitics_before": 111,
+  "after": 1
+ },
+ "dedup_e42": {
+  "from": "round2_results/F\\session2\\bea19_test_submission_dedup_e42.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_dedup_e42_tokfix.zip",
+  "lines_changed": 117,
+  "split_clitics_before": 111,
+  "after": 1
+ },
+ "gec-t5-base-clang8": {
+  "from": "round2_results/F\\session2\\bea19_test_submission_gec-t5-base-clang8.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_gec-t5-base-clang8_tokfix.zip",
+  "lines_changed": 105,
+  "split_clitics_before": 108,
+  "after": 5
+ },
+ "gec-t5-small-clang8": {
+  "from": "round2_results/F\\session2\\bea19_test_submission_gec-t5-small-clang8.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_gec-t5-small-clang8_tokfix.zip",
+  "lines_changed": 106,
+  "split_clitics_before": 110,
+  "after": 5
+ },
+ "qwen2.5-1.5b_fourshot": {
+  "from": "round2_results/F\\session2\\bea19_test_submission_qwen2.5-1.5b_fourshot.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_qwen2.5-1.5b_fourshot_tokfix.zip",
+  "lines_changed": 16,
+  "split_clitics_before": 0,
+  "after": 0
+ },
+ "gector-roberta-base-5k": {
+  "from": "round2_results/F\\session3\\bea19_test_submission_gector-roberta-base-5k.zip",
+  "file": "round2_results/F/codabench_tokfix/bea19_test_submission_gector-roberta-base-5k_tokfix.zip",
+  "lines_changed": 116,
+  "split_clitics_before": 106,
+  "after": 2
+ }
+}

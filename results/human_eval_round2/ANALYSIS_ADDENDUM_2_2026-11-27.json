@@ -1,0 +1,17 @@
+{
+ "written": "2026-11-27, before the answer key was opened and before any round-2 judgment was analysed (one external sheet had been returned and only checked for completeness)",
+ "change": "Round 2 is rated by three external raters instead of the two authors and one external rater. All three receive the identical rater-C workbook (same items, same order).",
+ "reason": "Reviewer 2 (comment R2.4) asked for ratings independent of the study; three external raters make every round-2 judgment independent. The round-1 author ratings are kept and reported as such.",
+ "raters": {"C1": "external lecturer, not involved in the study (sheet returned 2026-11-27)",
+            "C2": "external rater, not involved in the study (pending)",
+            "C3": "external rater, not involved in the study (pending)"},
+ "description_in_paper": "raters are described by role only; names are not published",
+ "analysis_plan": [
+  "exclusion rule of ANALYSIS_ADDENDUM_2026-11-26.json (artefact-only items; sensitivity: artefact token shown)",
+  "per system (ours, gec-t5-small): shares judged better / same / worse and meaning kept, mean of the raters, 95% bootstrap intervals over sentences (all raters' answers to a sentence kept together)",
+  "agreement: pairwise Cohen's kappa and Fleiss' kappa over the three raters, with raw agreement",
+  "matched comparison on the 67 sentences edited by both systems (paired over sentences)",
+  "the external estimate for our system compared with the round-1 (author) estimate",
+  "if a rater does not return the sheet, the analysis uses the raters who did and says so"
+ ]
+}

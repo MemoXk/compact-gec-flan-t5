@@ -1,0 +1,11 @@
+{
+ "written": "2026-11-26, before any round-2 judgment was returned or seen",
+ "reason": "A tokenisation artefact in the BEA scoring pipeline (spaCy re-tokenisation of already tokenised output, e.g. the source token \"'m\" written as \"' m\") made some outputs differ from their source without any real edit. Detected by round2_rescoring/tools/retok_fix.py (restore_source_tokens), which restores untouched source tokens and inverts the re-tokenisation exactly on all BEA-2019 dev sources.",
+ "rule_primary": "Items whose shown output differs from the source only through this artefact are not edits; they are excluded from every round-2 estimate (the population is the set of sentences with a real edit).",
+ "excluded_items_artefact_only": {"ours": [5, 38, 49, 82, 94, 98], "comparator": [10, 19, 22, 134]},
+ "rule_sensitivity": "A sensitivity analysis additionally excludes the items whose shown output contains an artefact token next to real edits.",
+ "sensitivity_items_artefact_token_shown": {"ours": [166], "comparator": [58, 139, 155]},
+ "population_after_fix": {"ours_edited_real": 1649, "ours_edited_counted_before": 1732, "ours_artefact_only": 83,
+                          "comparator_edited_real": 2175, "comparator_edited_counted_before": 2218, "comparator_artefact_only": 43},
+ "round_1_note": "The same rule is applied to the round-1 analysis (human_eval_round3): 6 artefact-only items (bea_dev_index 572, 319, 2838, 2651, 4202, 3626; all in the harm stratum) are excluded and the stratum populations are reduced by the artefact-only sentences; sensitivity excludes the 7 further items with an artefact token shown (2419, 3165, 2620, 1038, 2136, 2420, 661)."
+}

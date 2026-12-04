@@ -7,20 +7,20 @@
   "m2": "third_party/m2scorer_py3 (Python-3 port of the official MaxMatch scorer)",
   "gleu": "data/jfleg/gleu.py from keisks/jfleg (official), 4 references, 500 iterations",
   "blind_test": "CodaBench competition 10960 (official BEA-2019 scorer); not computable locally",
-  "retokenisation": "analysis/retok.py: regex_tok for CoNLL-2014 and JFLEG, spacy_tok for BEA-2019"
+  "retokenisation": "analysis/retok.py: regex_tok for CoNLL-2014 and JFLEG, spacy_tok for BEA-2019, then restore_source_tokens (round-4 correction) before BEA-2019 and CTSEG scoring"
  },
  "tables": {
   "Table 1": {
-   "source": [
-    "results/notebooks/r2A_results_clean.json",
-    "results/notebooks/r2A_results_noisy.json",
-    "(c4_meta files: see notebooks/R2_A)"
-   ]
-  },
-  "Table 2": {
    "runs": [
+    "D/stage2/s1337",
+    "D/stage2/s2024",
+    "D/stage2/s42",
     "N'/stage1",
     "N'/stage2/s1337",
+    "N+/stage1",
+    "N+/stage2/s1337",
+    "N+/stage2/s2024",
+    "N+/stage2/s42",
     "N/stage1",
     "N/stage2/s1337",
     "N/stage2/s2024",
@@ -31,13 +31,17 @@
     "P/stage2/s1337",
     "P/stage2/s2024",
     "P/stage2/s42",
+    "P25/stage2/s1337",
+    "P25/stage2/s2024",
     "P25/stage2/s42",
+    "P50/stage2/s1337",
+    "P50/stage2/s2024",
     "P50/stage2/s42",
     "U'/stage1",
     "U/stage1"
    ]
   },
-  "Table 3": {
+  "Table 2": {
    "Ours, primary": [
     "E/final_e42",
     "E/final_e1337",
@@ -58,46 +62,79 @@
    "gec-t5-base-clang8": [
     "baselines/gec-t5-base-clang8"
    ],
-   "blind test": "results/bea19_test_codabench/E_primary/",
-   "comparisons": "results/verified/verified_scores.json: keys T3|*"
+   "GECToR, RoBERTa-base": [
+    "baselines/gector-roberta-base-5k"
+   ],
+   "Test (blind)": "results/bea19_test_codabench/round4_corrected/bea19_test_codabench_tokfix.json (before the correction: E_primary/, round4_first_submissions/)",
+   "CTSEG": "results/notebooks/r2F_results_session5.json keys ctseg|* (scores only); summary in results/analysis/F_analysis.json key ctseg",
+   "comparisons": "results/verified/verified_scores.json: keys T2|*"
+  },
+  "Table 3": {
+   "comparisons": "keys T3|* (one Holm family; the N+ rows are shown negated, P minus N+); T3x|* N+ vs N; T3s|* per-seed filtering; T3n|* / T3all|* the overlap paragraph (4,295 vs all 4,384 sentences)"
   },
   "Table 4": {
-   "comparisons": "results/verified/verified_scores.json: keys T4|* (Holm within T4); per-seed filtering T4s|*"
-  },
-  "Table 5": {
    "25%": [
-    "E/final_curve25"
+    "E/final_curve25",
+    "F/final_curve25_s1337",
+    "F/final_curve25_s2024"
    ],
    "50%": [
-    "E/final_curve50"
+    "E/final_curve50",
+    "F/final_curve50_s1337",
+    "F/final_curve50_s2024"
    ],
    "100%": [
-    "E/final_e42"
+    "E/final_e42",
+    "E/final_e1337",
+    "E/final_e2024"
    ],
-   "comparisons": "keys T5|*"
+   "comparisons": "keys T4|*"
+  },
+  "Table 5": {
+   "rows (ours, seed 42)": {
+    "greedy": "F/var_greedy",
+    "greedy+tau0": "F/var_greedy+tau0",
+    "beam": "F/var_beam",
+    "beam+tau0": "F/var_beam+tau0",
+    "beam+refine+tau0 (primary)": "F/var_beam+refine+tau0 (primary)"
+   },
+   "in-domain harm, CoNLL-2014 and cost (ours)": "results/notebooks/r2F_results_session2.json key variants|P_stage2_s42 (deploy|*, latency)",
+   "comparator rows": "dev / CoNLL from outputs; cost: results/notebooks/r2E_results_session1.json key latency; GECToR: r2F_results_session3.json key gector.latency",
+   "threshold grid (text)": {
+    "grid_taunone": "F/var_grid_taunone",
+    "grid_tau0.0": "F/var_grid_tau0.0",
+    "grid_tau0.02": "F/var_grid_tau0.02",
+    "grid_tau0.05": "F/var_grid_tau0.05",
+    "grid_tau0.1": "F/var_grid_tau0.1",
+    "grid_tau0.15": "F/var_grid_tau0.15",
+    "grid_tau0.2": "F/var_grid_tau0.2",
+    "grid_tau0.3": "F/var_grid_tau0.3",
+    "grid_tau0.5": "F/var_grid_tau0.5"
+   },
+   "comparisons": "keys T5|*, T5grid|*"
   },
   "Table 6": {
-   "none": "E/final_e42_no_threshold",
-   "0": "E/final_e42",
-   "0.05": "E/final_e42_tau0.05",
-   "0.1": "E/final_e42_tau0.1",
-   "0.2": "E/final_e42_tau0.2"
+   "round 1": "results/human_eval/ (human_eval_results.json key tokfix_reanalysis: estimates after the correction)",
+   "round 2": "results/human_eval_round2/ (three external raters; key.csv, judgments_no_text.csv, human_eval2_results.json key primary)",
+   "system": "E/final_e42",
+   "comparator (round 2)": "baselines/gec-t5-small-clang8"
+  },
+  "Essay-level bootstrap (Section 4.3)": {
+   "source": "results/analysis/essay_bootstrap_r4.json (analysis/provenance/essay_bootstrap_r4.py)"
   },
   "Table 7": {
-   "source": "results/human_eval/ (key and judgments; added once both annotators have finished)",
-   "system": "E/final_e42"
-  },
-  "Table 8": {
    "dev": [
     "E/final_e42",
     "E/final_e1337",
     "E/final_e2024"
    ],
-   "test": "results/bea19_test_codabench/E_primary/bea19_test_scores_final_e*.json"
+   "test": "results/bea19_test_codabench/round4_corrected/bea19_test_scores_final_e*.json (per level); error types: results/bea19_test_codabench/round4_corrected/error_type_counts_final.json"
   },
-  "Table 9": {
-   "source": "results/notebooks/r2E_results_session1.json: key latency",
-   "system": "P/stage2/s42"
+  "Table 8": {
+   "source": "Section 6 of the paper; README.md (Corrections)"
+  },
+  "C4 per-rule sampling counts (Section 3.1)": {
+   "source": "results/c4_sampling/"
   }
  },
  "runs": {
@@ -594,6 +631,375 @@
     "file": "P50_stage2_s42.zip",
     "sha256": "49f3228c8acdbb2c46252c30f9237ef970b7b3a49d366b9edfdfe10c97df533f"
    }
+  },
+  "N+/stage1": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1, job s1_nplus)",
+   "sample": "filtered",
+   "identity_pairs": 0,
+   "extra_pairs": "the 172,500 sampled pairs added again as source-to-target pairs (same data size and updates as P)",
+   "reconstruction": {
+    "method": "exact reconstruction (seed 55 sample, seed 49 shuffle)",
+    "rows": 1322500,
+    "rows_changed": 172500,
+    "identity_rows_in_primary": 172500,
+    "identity_rows_in_nplus": 0
+   },
+   "seed": 42,
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|nplus_s1",
+   "train_rows": 1322500,
+   "steps": 10333,
+   "planned_steps": 10333,
+   "global_batch": 128,
+   "micro_batch": 16,
+   "grad_accum": 4,
+   "best_checkpoint": "checkpoint-10333",
+   "best_eval_loss": 4.02711820602417,
+   "train_seconds": 12963.7,
+   "train_eval_loss_ratio": 1.163257314133355,
+   "median_grad_norm": 0.9014967083930969,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "N+/stage2/s42": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1)",
+   "init": "N+/stage1",
+   "stage2_data": "splits/wi_sentence_essay.tsv minus splits/wi_holdout_essay_index.txt (32,314 pairs)",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 42,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.452,
+    "0.0": 0.4652,
+    "0.02": 0.4621,
+    "0.05": 0.4418,
+    "0.1": 0.3729,
+    "0.15": 0.3183,
+    "0.2": 0.2383,
+    "0.3": 0.1455,
+    "0.5": 0.0274
+   },
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|nplus_e42",
+   "train_rows": 32314,
+   "steps": 1515,
+   "planned_steps": 1515,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-1515",
+   "best_eval_loss": 3.4178049564361572,
+   "train_seconds": 892.5,
+   "train_eval_loss_ratio": 1.0445424635907183,
+   "median_grad_norm": 0.8292917609214783,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "D/stage2/s42": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 2)",
+   "init": "P/stage1",
+   "stage2_data": "as P minus splits/wi_train_drop_for_dedup.txt (417 pairs): 31,897 pairs",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 42,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4395,
+    "0.0": 0.4519,
+    "0.02": 0.449,
+    "0.05": 0.4178,
+    "0.1": 0.3594,
+    "0.15": 0.2736,
+    "0.2": 0.2113,
+    "0.3": 0.108,
+    "0.5": 0.0211
+   },
+   "results_file": "results/notebooks/r2F_results_session2.json",
+   "results_key": "train|dedup_e42",
+   "train_rows": 31897,
+   "steps": 1497,
+   "planned_steps": 1497,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-1497",
+   "best_eval_loss": 3.4219577312469482,
+   "train_seconds": 851.6,
+   "train_eval_loss_ratio": 1.044128982724239,
+   "median_grad_norm": 0.8905981183052063,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "N+/stage2/s1337": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1)",
+   "init": "N+/stage1",
+   "stage2_data": "splits/wi_sentence_essay.tsv minus splits/wi_holdout_essay_index.txt (32,314 pairs)",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 1337,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4487,
+    "0.0": 0.4639,
+    "0.02": 0.4602,
+    "0.05": 0.4398,
+    "0.1": 0.3765,
+    "0.15": 0.3124,
+    "0.2": 0.2373,
+    "0.3": 0.1464,
+    "0.5": 0.0289
+   },
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|nplus_e1337",
+   "train_rows": 32314,
+   "steps": 1515,
+   "planned_steps": 1515,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-1515",
+   "best_eval_loss": 3.416425943374634,
+   "train_seconds": 905.2,
+   "train_eval_loss_ratio": 1.0438805799527509,
+   "median_grad_norm": 0.8690768182277679,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "D/stage2/s1337": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 2)",
+   "init": "P/stage1",
+   "stage2_data": "as P minus splits/wi_train_drop_for_dedup.txt (417 pairs): 31,897 pairs",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 1337,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4449,
+    "0.0": 0.4559,
+    "0.02": 0.4483,
+    "0.05": 0.4173,
+    "0.1": 0.3488,
+    "0.15": 0.2762,
+    "0.2": 0.2082,
+    "0.3": 0.1172,
+    "0.5": 0.0304
+   },
+   "results_file": "results/notebooks/r2F_results_session2.json",
+   "results_key": "train|dedup_e1337",
+   "train_rows": 31897,
+   "steps": 1497,
+   "planned_steps": 1497,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-1497",
+   "best_eval_loss": 3.4233109951019287,
+   "train_seconds": 853.4,
+   "train_eval_loss_ratio": 1.0441955518287334,
+   "median_grad_norm": 0.8422824740409851,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "N+/stage2/s2024": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1)",
+   "init": "N+/stage1",
+   "stage2_data": "splits/wi_sentence_essay.tsv minus splits/wi_holdout_essay_index.txt (32,314 pairs)",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 2024,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4511,
+    "0.0": 0.4625,
+    "0.02": 0.4617,
+    "0.05": 0.4421,
+    "0.1": 0.3742,
+    "0.15": 0.3069,
+    "0.2": 0.241,
+    "0.3": 0.1411,
+    "0.5": 0.0289
+   },
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|nplus_e2024",
+   "train_rows": 32314,
+   "steps": 1515,
+   "planned_steps": 1515,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-1010",
+   "best_eval_loss": 3.4181265830993652,
+   "train_seconds": 889.8,
+   "train_eval_loss_ratio": 1.0457304837835197,
+   "median_grad_norm": 0.881352037191391,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "D/stage2/s2024": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 2)",
+   "init": "P/stage1",
+   "stage2_data": "as P minus splits/wi_train_drop_for_dedup.txt (417 pairs): 31,897 pairs",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 2024,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.441,
+    "0.0": 0.4526,
+    "0.02": 0.4464,
+    "0.05": 0.4152,
+    "0.1": 0.3495,
+    "0.15": 0.2623,
+    "0.2": 0.2127,
+    "0.3": 0.1057,
+    "0.5": 0.0273
+   },
+   "results_file": "results/notebooks/r2F_results_session2.json",
+   "results_key": "train|dedup_e2024",
+   "train_rows": 31897,
+   "steps": 1497,
+   "planned_steps": 1497,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-1497",
+   "best_eval_loss": 3.42433500289917,
+   "train_seconds": 855.3,
+   "train_eval_loss_ratio": 1.0429422988627985,
+   "median_grad_norm": 0.8707118630409241,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "P25/stage2/s1337": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1)",
+   "init": "P/stage1",
+   "stage2_data": "25% of the training essays of each band (nested, seed 42): 8,094 pairs",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 1337,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4035,
+    "0.0": 0.4133,
+    "0.02": 0.3897,
+    "0.05": 0.3519,
+    "0.1": 0.2683,
+    "0.15": 0.2076,
+    "0.2": 0.1517,
+    "0.3": 0.0551,
+    "0.5": 0.0162
+   },
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|final_curve25_s1337",
+   "train_rows": 8094,
+   "steps": 381,
+   "planned_steps": 381,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-381",
+   "best_eval_loss": 3.4713518619537354,
+   "train_seconds": 244.5,
+   "train_eval_loss_ratio": 1.0506893691506909,
+   "median_grad_norm": 0.8758272528648376,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "P25/stage2/s2024": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1)",
+   "init": "P/stage1",
+   "stage2_data": "25% of the training essays of each band (nested, seed 42): 8,094 pairs",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 2024,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4,
+    "0.0": 0.4115,
+    "0.02": 0.3855,
+    "0.05": 0.354,
+    "0.1": 0.2639,
+    "0.15": 0.2019,
+    "0.2": 0.1545,
+    "0.3": 0.0478,
+    "0.5": 0.0131
+   },
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|final_curve25_s2024",
+   "train_rows": 8094,
+   "steps": 381,
+   "planned_steps": 381,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-381",
+   "best_eval_loss": 3.469801425933838,
+   "train_seconds": 244.4,
+   "train_eval_loss_ratio": 1.0509097595309087,
+   "median_grad_norm": 0.8889821171760559,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "P50/stage2/s1337": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1)",
+   "init": "P/stage1",
+   "stage2_data": "50% of the training essays of each band (nested, seed 42): 16,271 pairs",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 1337,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4202,
+    "0.0": 0.4333,
+    "0.02": 0.4216,
+    "0.05": 0.3809,
+    "0.1": 0.3107,
+    "0.15": 0.2353,
+    "0.2": 0.1768,
+    "0.3": 0.0784,
+    "0.5": 0.0226
+   },
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|final_curve50_s1337",
+   "train_rows": 16271,
+   "steps": 765,
+   "planned_steps": 765,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-765",
+   "best_eval_loss": 3.4457108974456787,
+   "train_seconds": 459.7,
+   "train_eval_loss_ratio": 1.0442755176777552,
+   "median_grad_norm": 0.7792338728904724,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
+  },
+  "P50/stage2/s2024": {
+   "notebook": "notebooks/R2_F_round4.ipynb (session 1)",
+   "init": "P/stage1",
+   "stage2_data": "50% of the training essays of each band (nested, seed 42): 16,271 pairs",
+   "holdout": "splits/wi_holdout_essay_index.txt",
+   "seed": 2024,
+   "tau_selected_on_holdout": 0.0,
+   "tau_curve_holdout_F05": {
+    "None": 0.4235,
+    "0.0": 0.4352,
+    "0.02": 0.426,
+    "0.05": 0.382,
+    "0.1": 0.3196,
+    "0.15": 0.2458,
+    "0.2": 0.1848,
+    "0.3": 0.0789,
+    "0.5": 0.0242
+   },
+   "results_file": "results/notebooks/r2F_results_session1.json",
+   "results_key": "train|final_curve50_s2024",
+   "train_rows": 16271,
+   "steps": 765,
+   "planned_steps": 765,
+   "global_batch": 64,
+   "micro_batch": 16,
+   "grad_accum": 2,
+   "best_checkpoint": "checkpoint-765",
+   "best_eval_loss": 3.4482264518737793,
+   "train_seconds": 457.7,
+   "train_eval_loss_ratio": 1.044692573808928,
+   "median_grad_norm": 0.7893301248550415,
+   "checkpoint_archive": null,
+   "checkpoint_archive_note": "run added in round 4; not archived (retrain with notebooks/R2_F_round4.ipynb, seed and split indices given here)"
   }
  },
  "systems": {
@@ -605,7 +1011,8 @@
     "bea_dev": "outputs/bea_dev/E/final_e42.txt",
     "conll": "outputs/conll/E/final_e42.txt",
     "jfleg": "outputs/jfleg/E/final_e42.txt",
-    "bea_test": "outputs/bea_test/E/final_e42.txt"
+    "bea_test": "outputs/bea_test/E/final_e42.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/E/final_e42.txt"
    },
    "per_sentence_counts": {
     "c4": "results/per_sentence_counts/c4/E/final_e42.tsv",
@@ -681,7 +1088,8 @@
     "bea_dev": "outputs/bea_dev/E/final_e1337.txt",
     "conll": "outputs/conll/E/final_e1337.txt",
     "jfleg": "outputs/jfleg/E/final_e1337.txt",
-    "bea_test": "outputs/bea_test/E/final_e1337.txt"
+    "bea_test": "outputs/bea_test/E/final_e1337.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/E/final_e1337.txt"
    },
    "per_sentence_counts": {
     "c4": "results/per_sentence_counts/c4/E/final_e1337.tsv",
@@ -757,7 +1165,8 @@
     "bea_dev": "outputs/bea_dev/E/final_e2024.txt",
     "conll": "outputs/conll/E/final_e2024.txt",
     "jfleg": "outputs/jfleg/E/final_e2024.txt",
-    "bea_test": "outputs/bea_test/E/final_e2024.txt"
+    "bea_test": "outputs/bea_test/E/final_e2024.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/E/final_e2024.txt"
    },
    "per_sentence_counts": {
     "c4": "results/per_sentence_counts/c4/E/final_e2024.tsv",
@@ -1073,7 +1482,9 @@
    "outputs": {
     "bea_dev": "outputs/bea_dev/baselines/coedit-large.txt",
     "conll": "outputs/conll/baselines/coedit-large.txt",
-    "jfleg": "outputs/jfleg/baselines/coedit-large.txt"
+    "jfleg": "outputs/jfleg/baselines/coedit-large.txt",
+    "bea_test": "outputs/bea_test/baselines/coedit-large.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/baselines/coedit-large.txt"
    },
    "per_sentence_counts": {
     "bea_dev": "results/per_sentence_counts/bea_dev/baselines/coedit-large.tsv",
@@ -1087,7 +1498,9 @@
    "outputs": {
     "conll": "outputs/conll/baselines/gec-t5-small-clang8.txt",
     "bea_dev": "outputs/bea_dev/baselines/gec-t5-small-clang8.txt",
-    "jfleg": "outputs/jfleg/baselines/gec-t5-small-clang8.txt"
+    "jfleg": "outputs/jfleg/baselines/gec-t5-small-clang8.txt",
+    "bea_test": "outputs/bea_test/baselines/gec-t5-small-clang8.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/baselines/gec-t5-small-clang8.txt"
    },
    "per_sentence_counts": {
     "conll": "results/per_sentence_counts/conll/baselines/gec-t5-small-clang8.tsv",
@@ -1101,7 +1514,9 @@
    "outputs": {
     "conll": "outputs/conll/baselines/gec-t5-base-clang8.txt",
     "bea_dev": "outputs/bea_dev/baselines/gec-t5-base-clang8.txt",
-    "jfleg": "outputs/jfleg/baselines/gec-t5-base-clang8.txt"
+    "jfleg": "outputs/jfleg/baselines/gec-t5-base-clang8.txt",
+    "bea_test": "outputs/bea_test/baselines/gec-t5-base-clang8.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/baselines/gec-t5-base-clang8.txt"
    },
    "per_sentence_counts": {
     "conll": "results/per_sentence_counts/conll/baselines/gec-t5-base-clang8.tsv",
@@ -1114,11 +1529,371 @@
    "notebook": "notebooks/R2_B_final_system_eval.ipynb",
    "outputs": {
     "conll": "outputs/conll/baselines/qwen2.5-1.5b_fourshot.txt",
-    "bea_dev": "outputs/bea_dev/baselines/qwen2.5-1.5b_fourshot.txt"
+    "bea_dev": "outputs/bea_dev/baselines/qwen2.5-1.5b_fourshot.txt",
+    "bea_test": "outputs/bea_test/baselines/qwen2.5-1.5b_fourshot.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/baselines/qwen2.5-1.5b_fourshot.txt"
    },
    "per_sentence_counts": {
     "conll": "results/per_sentence_counts/conll/baselines/qwen2.5-1.5b_fourshot.tsv",
     "bea_dev": "results/per_sentence_counts/bea_dev/baselines/qwen2.5-1.5b_fourshot.tsv"
+   }
+  },
+  "F/nplus_stage1": {
+   "run": "N+/stage1",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/nplus_stage1.txt",
+    "bea_dev": "outputs/bea_dev/F/nplus_stage1.txt",
+    "conll": "outputs/conll/F/nplus_stage1.txt",
+    "jfleg": "outputs/jfleg/F/nplus_stage1.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/nplus_stage1.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/nplus_stage1.tsv",
+    "conll": "results/per_sentence_counts/conll/F/nplus_stage1.tsv"
+   }
+  },
+  "F/nplus_stage1_no_threshold": {
+   "run": "N+/stage1",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, no threshold",
+   "outputs": {
+    "c4": "outputs/c4/F/nplus_stage1_no_threshold.txt",
+    "bea_dev": "outputs/bea_dev/F/nplus_stage1_no_threshold.txt",
+    "conll": "outputs/conll/F/nplus_stage1_no_threshold.txt",
+    "jfleg": "outputs/jfleg/F/nplus_stage1_no_threshold.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/nplus_stage1_no_threshold.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/nplus_stage1_no_threshold.tsv",
+    "conll": "results/per_sentence_counts/conll/F/nplus_stage1_no_threshold.tsv"
+   }
+  },
+  "F/nplus_e42": {
+   "run": "N+/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/nplus_e42.txt",
+    "bea_dev": "outputs/bea_dev/F/nplus_e42.txt",
+    "conll": "outputs/conll/F/nplus_e42.txt",
+    "jfleg": "outputs/jfleg/F/nplus_e42.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/nplus_e42.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/nplus_e42.tsv",
+    "conll": "results/per_sentence_counts/conll/F/nplus_e42.tsv"
+   }
+  },
+  "F/dedup_e42": {
+   "run": "D/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/dedup_e42.txt",
+    "bea_dev": "outputs/bea_dev/F/dedup_e42.txt",
+    "conll": "outputs/conll/F/dedup_e42.txt",
+    "jfleg": "outputs/jfleg/F/dedup_e42.txt",
+    "bea_test": "outputs/bea_test/F/dedup_e42.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/F/dedup_e42.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/dedup_e42.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/dedup_e42.tsv",
+    "conll": "results/per_sentence_counts/conll/F/dedup_e42.tsv"
+   }
+  },
+  "F/nplus_e1337": {
+   "run": "N+/stage2/s1337",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/nplus_e1337.txt",
+    "bea_dev": "outputs/bea_dev/F/nplus_e1337.txt",
+    "conll": "outputs/conll/F/nplus_e1337.txt",
+    "jfleg": "outputs/jfleg/F/nplus_e1337.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/nplus_e1337.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/nplus_e1337.tsv",
+    "conll": "results/per_sentence_counts/conll/F/nplus_e1337.tsv"
+   }
+  },
+  "F/dedup_e1337": {
+   "run": "D/stage2/s1337",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/dedup_e1337.txt",
+    "bea_dev": "outputs/bea_dev/F/dedup_e1337.txt",
+    "conll": "outputs/conll/F/dedup_e1337.txt",
+    "jfleg": "outputs/jfleg/F/dedup_e1337.txt",
+    "bea_test": "outputs/bea_test/F/dedup_e1337.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/F/dedup_e1337.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/dedup_e1337.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/dedup_e1337.tsv",
+    "conll": "results/per_sentence_counts/conll/F/dedup_e1337.tsv"
+   }
+  },
+  "F/nplus_e2024": {
+   "run": "N+/stage2/s2024",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/nplus_e2024.txt",
+    "bea_dev": "outputs/bea_dev/F/nplus_e2024.txt",
+    "conll": "outputs/conll/F/nplus_e2024.txt",
+    "jfleg": "outputs/jfleg/F/nplus_e2024.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/nplus_e2024.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/nplus_e2024.tsv",
+    "conll": "results/per_sentence_counts/conll/F/nplus_e2024.tsv"
+   }
+  },
+  "F/dedup_e2024": {
+   "run": "D/stage2/s2024",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/dedup_e2024.txt",
+    "bea_dev": "outputs/bea_dev/F/dedup_e2024.txt",
+    "conll": "outputs/conll/F/dedup_e2024.txt",
+    "jfleg": "outputs/jfleg/F/dedup_e2024.txt",
+    "bea_test": "outputs/bea_test/F/dedup_e2024.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/F/dedup_e2024.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/dedup_e2024.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/dedup_e2024.tsv",
+    "conll": "results/per_sentence_counts/conll/F/dedup_e2024.tsv"
+   }
+  },
+  "F/final_curve25_s1337": {
+   "run": "P25/stage2/s1337",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/final_curve25_s1337.txt",
+    "bea_dev": "outputs/bea_dev/F/final_curve25_s1337.txt",
+    "conll": "outputs/conll/F/final_curve25_s1337.txt",
+    "jfleg": "outputs/jfleg/F/final_curve25_s1337.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/final_curve25_s1337.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/final_curve25_s1337.tsv",
+    "conll": "results/per_sentence_counts/conll/F/final_curve25_s1337.tsv"
+   }
+  },
+  "F/final_curve25_s2024": {
+   "run": "P25/stage2/s2024",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/final_curve25_s2024.txt",
+    "bea_dev": "outputs/bea_dev/F/final_curve25_s2024.txt",
+    "conll": "outputs/conll/F/final_curve25_s2024.txt",
+    "jfleg": "outputs/jfleg/F/final_curve25_s2024.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/final_curve25_s2024.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/final_curve25_s2024.tsv",
+    "conll": "results/per_sentence_counts/conll/F/final_curve25_s2024.tsv"
+   }
+  },
+  "F/final_curve50_s1337": {
+   "run": "P50/stage2/s1337",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/final_curve50_s1337.txt",
+    "bea_dev": "outputs/bea_dev/F/final_curve50_s1337.txt",
+    "conll": "outputs/conll/F/final_curve50_s1337.txt",
+    "jfleg": "outputs/jfleg/F/final_curve50_s1337.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/final_curve50_s1337.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/final_curve50_s1337.tsv",
+    "conll": "results/per_sentence_counts/conll/F/final_curve50_s1337.tsv"
+   }
+  },
+  "F/final_curve50_s2024": {
+   "run": "P50/stage2/s2024",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "outputs": {
+    "c4": "outputs/c4/F/final_curve50_s2024.txt",
+    "bea_dev": "outputs/bea_dev/F/final_curve50_s2024.txt",
+    "conll": "outputs/conll/F/final_curve50_s2024.txt",
+    "jfleg": "outputs/jfleg/F/final_curve50_s2024.txt"
+   },
+   "per_sentence_counts": {
+    "c4": "results/per_sentence_counts/c4/F/final_curve50_s2024.tsv",
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/final_curve50_s2024.tsv",
+    "conll": "results/per_sentence_counts/conll/F/final_curve50_s2024.tsv"
+   }
+  },
+  "F/var_grid_taunone": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold none",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_taunone.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_taunone.tsv"
+   }
+  },
+  "F/var_grid_tau0.0": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.0",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.0.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.0.tsv"
+   }
+  },
+  "F/var_grid_tau0.02": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.02",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.02.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.02.tsv"
+   }
+  },
+  "F/var_grid_tau0.05": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.05",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.05.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.05.tsv"
+   }
+  },
+  "F/var_grid_tau0.1": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.1",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.1.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.1.tsv"
+   }
+  },
+  "F/var_grid_tau0.15": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.15",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.15.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.15.tsv"
+   }
+  },
+  "F/var_grid_tau0.2": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.2",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.2.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.2.tsv"
+   }
+  },
+  "F/var_grid_tau0.3": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.3",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.3.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.3.tsv"
+   }
+  },
+  "F/var_grid_tau0.5": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, threshold 0.5",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_grid_tau0.5.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_grid_tau0.5.tsv"
+   }
+  },
+  "F/var_greedy": {
+   "run": "P/stage2/s42",
+   "decoding": "greedy, no refinement, no threshold",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_greedy.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_greedy.tsv"
+   }
+  },
+  "F/var_greedy+tau0": {
+   "run": "P/stage2/s42",
+   "decoding": "greedy, no refinement, tau 0",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_greedy+tau0.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_greedy+tau0.tsv"
+   }
+  },
+  "F/var_beam": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, no refinement, no threshold",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_beam.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_beam.tsv"
+   }
+  },
+  "F/var_beam+tau0": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, no refinement, tau 0",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_beam+tau0.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_beam+tau0.tsv"
+   }
+  },
+  "F/var_beam+refine+tau0 (primary)": {
+   "run": "P/stage2/s42",
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0 (the primary decoder)",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/F/var_beam+refine+tau0 (primary).txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/F/var_beam+refine+tau0 (primary).tsv"
+   }
+  },
+  "baselines/gector-roberta-base-5k": {
+   "model": "gotutiyan/gector-roberta-base-5k",
+   "code": "github.com/gotutiyan/gector (commit a4a342ed7c4733a34263443b605b7edffbef7099)",
+   "settings": {
+    "keep_confidence": 0.3,
+    "min_error_prob": 0.6,
+    "n_iteration": 5
+   },
+   "load": {
+    "method": "GECToR(config) + load_state_dict (all keys, shapes and values checked)",
+    "tensors": 201,
+    "config_keys_restored": [
+     "max_length"
+    ],
+    "from_pretrained_error": "You are using `from_pretrained` with a meta device context manager or `torch.set_default_device('meta')`.",
+    "transformers": "5.20.2",
+    "torch": "2.11.0+cu130"
+   },
+   "data_regime": "PIE synthetic 8,865,347; BEA19-train (FCE, W&I+LOCNESS, Lang-8, NUCLE) 561,290; W&I+LOCNESS train 34,304 (authors' README)",
+   "notebook": "notebooks/R2_F_round4.ipynb (session 3, job gector)",
+   "outputs": {
+    "bea_dev": "outputs/bea_dev/baselines/gector-roberta-base-5k.txt",
+    "conll": "outputs/conll/baselines/gector-roberta-base-5k.txt",
+    "jfleg": "outputs/jfleg/baselines/gector-roberta-base-5k.txt",
+    "bea_test": "outputs/bea_test/baselines/gector-roberta-base-5k.txt",
+    "bea_test_before_fix": "outputs/bea_test_before_fix/baselines/gector-roberta-base-5k.txt"
+   },
+   "per_sentence_counts": {
+    "bea_dev": "results/per_sentence_counts/bea_dev/baselines/gector-roberta-base-5k.tsv",
+    "conll": "results/per_sentence_counts/conll/baselines/gector-roberta-base-5k.tsv"
    }
   }
  }

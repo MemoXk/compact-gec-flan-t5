@@ -1,0 +1,356 @@
+{
+ "note": "Round-2 human evaluation (IJIES 20267827, reviewer 2, comment 4): external raters judge outputs of our primary\nsystem (E/final_e42) and of gec-t5-small-clang8 on BEA-2019 development sentences outside the round-1 sample.",
+ "raters": [
+  "C1",
+  "C2",
+  "C3"
+ ],
+ "rater_roles": "external lecturers, not involved in the study",
+ "raters_pending": [],
+ "items_total": 167,
+ "artefact_only_items": {
+  "ours": [
+   5,
+   38,
+   49,
+   82,
+   94,
+   98
+  ],
+  "comparator": [
+   10,
+   19,
+   22,
+   134
+  ]
+ },
+ "artefact_token_shown_items": {
+  "ours": [
+   166
+  ],
+  "comparator": [
+   58,
+   139,
+   155
+  ]
+ },
+ "primary": {
+  "rule": "artefact-only items excluded (addendum 2026-11-26)",
+  "items": 157,
+  "sentences": 96,
+  "per_system": {
+   "ours": {
+    "items": 68,
+    "better": 0.8088,
+    "same": 0.0637,
+    "worse": 0.1275,
+    "meaning_kept": 0.7745,
+    "ci95": {
+     "better": [
+      0.7429,
+      0.8736
+     ],
+     "same": [
+      0.0294,
+      0.1019
+     ],
+     "worse": [
+      0.0769,
+      0.1831
+     ],
+     "meaning_kept": [
+      0.7059,
+      0.8438
+     ]
+    }
+   },
+   "comparator": {
+    "items": 89,
+    "better": 0.8315,
+    "same": 0.0599,
+    "worse": 0.1086,
+    "meaning_kept": 0.7715,
+    "ci95": {
+     "better": [
+      0.7752,
+      0.8828
+     ],
+     "same": [
+      0.0326,
+      0.0891
+     ],
+     "worse": [
+      0.0667,
+      0.1569
+     ],
+     "meaning_kept": [
+      0.7116,
+      0.8297
+     ]
+    }
+   }
+  },
+  "per_rater": {
+   "ours": {
+    "C1": {
+     "better": 0.7206,
+     "same": 0.1324,
+     "worse": 0.1471,
+     "meaning_kept": 0.7353
+    },
+    "C2": {
+     "better": 0.7941,
+     "same": 0.0588,
+     "worse": 0.1471,
+     "meaning_kept": 0.6618
+    },
+    "C3": {
+     "better": 0.9118,
+     "same": 0.0,
+     "worse": 0.0882,
+     "meaning_kept": 0.9265
+    }
+   },
+   "comparator": {
+    "C1": {
+     "better": 0.7753,
+     "same": 0.1124,
+     "worse": 0.1124,
+     "meaning_kept": 0.7416
+    },
+    "C2": {
+     "better": 0.8539,
+     "same": 0.0674,
+     "worse": 0.0787,
+     "meaning_kept": 0.6517
+    },
+    "C3": {
+     "better": 0.8652,
+     "same": 0.0,
+     "worse": 0.1348,
+     "meaning_kept": 0.9213
+    }
+   }
+  },
+  "agreement": {
+   "pairwise": {
+    "C1-C2": {
+     "verdict_agreement_pct": 70.7,
+     "verdict_cohen_kappa": 0.177,
+     "verdict_kappa_ci95": [
+      0.032,
+      0.328
+     ],
+     "meaning_agreement_pct": 71.3,
+     "meaning_cohen_kappa": 0.326
+    },
+    "C1-C3": {
+     "verdict_agreement_pct": 73.2,
+     "verdict_cohen_kappa": 0.164,
+     "verdict_kappa_ci95": [
+      0.031,
+      0.283
+     ],
+     "meaning_agreement_pct": 75.2,
+     "meaning_cohen_kappa": 0.165
+    },
+    "C2-C3": {
+     "verdict_agreement_pct": 79.6,
+     "verdict_cohen_kappa": 0.199,
+     "verdict_kappa_ci95": [
+      0.032,
+      0.356
+     ],
+     "meaning_agreement_pct": 66.9,
+     "meaning_cohen_kappa": 0.099
+    }
+   },
+   "fleiss_kappa_verdict": 0.171,
+   "fleiss_kappa_meaning": 0.178
+  },
+  "matched": {
+   "sentences": 61,
+   "ours_better_share": 0.8361,
+   "comparator_better_share": 0.8579,
+   "better_share_diff_ours_minus_comparator": -0.0219,
+   "better_share_diff_ci95": [
+    -0.0765,
+    0.0275
+   ],
+   "mean_score_diff_ours_minus_comparator": -0.0383,
+   "mean_score_diff_ci95": [
+    -0.1311,
+    0.0546
+   ],
+   "sentences_ours_scored_higher_equal_lower": [
+    9,
+    41,
+    11
+   ]
+  }
+ },
+ "sensitivity": {
+  "rule": "also excludes items whose output shows an artefact token next to real edits",
+  "items": 153,
+  "sentences": 93,
+  "per_system": {
+   "ours": {
+    "items": 67,
+    "better": 0.8159,
+    "same": 0.0647,
+    "worse": 0.1194,
+    "meaning_kept": 0.7711,
+    "ci95": {
+     "better": [
+      0.7514,
+      0.8793
+     ],
+     "same": [
+      0.0299,
+      0.1045
+     ],
+     "worse": [
+      0.0722,
+      0.1719
+     ],
+     "meaning_kept": [
+      0.6989,
+      0.8382
+     ]
+    }
+   },
+   "comparator": {
+    "items": 86,
+    "better": 0.8372,
+    "same": 0.0581,
+    "worse": 0.1047,
+    "meaning_kept": 0.7636,
+    "ci95": {
+     "better": [
+      0.7816,
+      0.8864
+     ],
+     "same": [
+      0.0307,
+      0.0884
+     ],
+     "worse": [
+      0.0637,
+      0.1477
+     ],
+     "meaning_kept": [
+      0.7068,
+      0.8199
+     ]
+    }
+   }
+  },
+  "per_rater": {
+   "ours": {
+    "C1": {
+     "better": 0.7313,
+     "same": 0.1343,
+     "worse": 0.1343,
+     "meaning_kept": 0.7313
+    },
+    "C2": {
+     "better": 0.806,
+     "same": 0.0597,
+     "worse": 0.1343,
+     "meaning_kept": 0.6567
+    },
+    "C3": {
+     "better": 0.9104,
+     "same": 0.0,
+     "worse": 0.0896,
+     "meaning_kept": 0.9254
+    }
+   },
+   "comparator": {
+    "C1": {
+     "better": 0.7907,
+     "same": 0.1047,
+     "worse": 0.1047,
+     "meaning_kept": 0.7326
+    },
+    "C2": {
+     "better": 0.8488,
+     "same": 0.0698,
+     "worse": 0.0814,
+     "meaning_kept": 0.6395
+    },
+    "C3": {
+     "better": 0.8721,
+     "same": 0.0,
+     "worse": 0.1279,
+     "meaning_kept": 0.9186
+    }
+   }
+  },
+  "agreement": {
+   "pairwise": {
+    "C1-C2": {
+     "verdict_agreement_pct": 71.2,
+     "verdict_cohen_kappa": 0.167,
+     "verdict_kappa_ci95": [
+      0.005,
+      0.327
+     ],
+     "meaning_agreement_pct": 70.6,
+     "meaning_cohen_kappa": 0.319
+    },
+    "C1-C3": {
+     "verdict_agreement_pct": 73.9,
+     "verdict_cohen_kappa": 0.149,
+     "verdict_kappa_ci95": [
+      0.014,
+      0.282
+     ],
+     "meaning_agreement_pct": 74.5,
+     "meaning_cohen_kappa": 0.163
+    },
+    "C2-C3": {
+     "verdict_agreement_pct": 80.4,
+     "verdict_cohen_kappa": 0.217,
+     "verdict_kappa_ci95": [
+      0.046,
+      0.368
+     ],
+     "meaning_agreement_pct": 66.0,
+     "meaning_cohen_kappa": 0.096
+    }
+   },
+   "fleiss_kappa_verdict": 0.168,
+   "fleiss_kappa_meaning": 0.171
+  },
+  "matched": {
+   "sentences": 60,
+   "ours_better_share": 0.8444,
+   "comparator_better_share": 0.8667,
+   "better_share_diff_ours_minus_comparator": -0.0222,
+   "better_share_diff_ci95": [
+    -0.0778,
+    0.0278
+   ],
+   "mean_score_diff_ours_minus_comparator": -0.0389,
+   "mean_score_diff_ci95": [
+    -0.1333,
+    0.0556
+   ],
+   "sentences_ours_scored_higher_equal_lower": [
+    9,
+    40,
+    11
+   ]
+  }
+ },
+ "round1_author_estimate_ours": {
+  "better": 0.934,
+  "ci95": [
+   0.906,
+   0.959
+  ],
+  "worse": 0.042,
+  "meaning_kept": 0.953
+ }
+}

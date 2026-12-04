@@ -1,0 +1,8 @@
+{
+ "written": "2026-12-04, immediately BEFORE the answer key (KEY2_do_not_open_until_all_raters_finish.csv) was opened",
+ "status": "two of the three external sheets returned and validated: C1 (2026-11-27) and C2 (2026-12-04); C3 pending",
+ "raters": {"C1": "external lecturer, not involved in the study", "C2": "external lecturer, not involved in the study",
+            "C3": "external rater, pending"},
+ "decision": "The key is opened now and the round-2 analysis (ANALYSIS_ADDENDUM_2_2026-11-27.json, with the exclusion rule of ANALYSIS_ADDENDUM_2026-11-26.json) is run with C1 and C2 so that the paper can be finalised. If the C3 sheet is returned by 2026-12-10 and passes the completeness checks (same items and sentences as the blank sheet, all answers valid), it is included and the analysis is rerun with all three raters, whatever its answers. Nothing about the results is communicated to the C3 rater before the sheet is returned.",
+ "reported_in_paper": "the number of raters actually used, and, if C3 is added, the three-rater analysis replaces the two-rater one"
+}

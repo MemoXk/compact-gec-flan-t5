@@ -144,5 +144,222 @@
  ],
  "automatic_harm_share_of_edited": 0.262,
  "uncertainty_note": "95% percentile intervals from 2,000 stratified bootstrap resamples of items (within strata, annotator pairs kept); sampling variability of the 175 items only",
- "note": "Verdicts are about the system output relative to the original sentence. Population = the 1,732 BEA-2019 dev sentences that Notebook E final_e42 edited; weights = stratum shares of that population."
+ "note": "Verdicts are about the system output relative to the original sentence. Population = the 1,732 BEA-2019 dev sentences that Notebook E final_e42 edited; weights = stratum shares of that population.",
+ "tokfix_reanalysis": {
+  "edited_before_fix": 1732,
+  "artefact_only_sentences": 83,
+  "artefact_only_by_stratum": {
+   "harm": 77,
+   "improved": 4,
+   "lateral": 1,
+   "perfect": 1
+  },
+  "real_edits": 1649,
+  "real_edits_with_artefact_token_shown": 41,
+  "automatic_classes_with_fixed_outputs": {
+   "harm": 357,
+   "improved": 774,
+   "lateral": 201,
+   "perfect": 317
+  },
+  "primary": {
+   "rule": "artefact-only sentences are not edits (excluded from population and sample)",
+   "population_by_stratum": {
+    "perfect": 311,
+    "improved": 755,
+    "lateral": 206,
+    "harm": 377
+   },
+   "population": 1649,
+   "items": 169,
+   "items_by_stratum": {
+    "perfect": 25,
+    "improved": 50,
+    "lateral": 50,
+    "harm": 44
+   },
+   "dropped_items_bea_dev_index": [
+    319,
+    572,
+    2651,
+    2838,
+    3626,
+    4202
+   ],
+   "estimate": {
+    "better": 0.934,
+    "same": 0.024,
+    "worse": 0.042,
+    "meaning_kept": 0.953,
+    "harm_not_worse": 0.875
+   },
+   "ci95": {
+    "better": [
+     0.906,
+     0.959
+    ],
+    "same": [
+     0.012,
+     0.039
+    ],
+    "worse": [
+     0.021,
+     0.068
+    ],
+    "meaning_kept": [
+     0.917,
+     0.983
+    ],
+    "harm_not_worse": [
+     0.773,
+     0.955
+    ]
+   },
+   "verdict_kappa": 0.484,
+   "verdict_kappa_ci95": [
+    0.252,
+    0.68
+   ],
+   "verdict_agreement_pct": 91.1,
+   "harm_share_of_population": 0.229,
+   "meaning_agreement_pct": 100.0,
+   "per_stratum": {
+    "perfect": {
+     "n": 25,
+     "population": 311,
+     "better": 1.0,
+     "same": 0.0,
+     "worse": 0.0,
+     "meaning_kept": 1.0
+    },
+    "improved": {
+     "n": 50,
+     "population": 755,
+     "better": 0.99,
+     "same": 0.0,
+     "worse": 0.01,
+     "meaning_kept": 0.96
+    },
+    "lateral": {
+     "n": 50,
+     "population": 206,
+     "better": 0.88,
+     "same": 0.05,
+     "worse": 0.07,
+     "meaning_kept": 0.94
+    },
+    "harm": {
+     "n": 44,
+     "population": 377,
+     "better": 0.795,
+     "same": 0.08,
+     "worse": 0.125,
+     "meaning_kept": 0.909
+    }
+   }
+  },
+  "sensitivity": {
+   "rule": "also excludes sentences whose output shows an artefact token next to real edits",
+   "population_by_stratum": {
+    "perfect": 311,
+    "improved": 751,
+    "lateral": 199,
+    "harm": 347
+   },
+   "population": 1608,
+   "items": 162,
+   "items_by_stratum": {
+    "perfect": 25,
+    "improved": 50,
+    "lateral": 48,
+    "harm": 39
+   },
+   "dropped_items_bea_dev_index": [
+    319,
+    572,
+    661,
+    1038,
+    2136,
+    2419,
+    2420,
+    2620,
+    2651,
+    2838,
+    3165,
+    3626,
+    4202
+   ],
+   "estimate": {
+    "better": 0.93,
+    "same": 0.026,
+    "worse": 0.044,
+    "meaning_kept": 0.951,
+    "harm_not_worse": 0.859
+   },
+   "ci95": {
+    "better": [
+     0.9,
+     0.956
+    ],
+    "same": [
+     0.012,
+     0.042
+    ],
+    "worse": [
+     0.022,
+     0.071
+    ],
+    "meaning_kept": [
+     0.915,
+     0.981
+    ],
+    "harm_not_worse": [
+     0.744,
+     0.949
+    ]
+   },
+   "verdict_kappa": 0.482,
+   "verdict_kappa_ci95": [
+    0.252,
+    0.68
+   ],
+   "verdict_agreement_pct": 90.7,
+   "harm_share_of_population": 0.216,
+   "meaning_agreement_pct": 100.0,
+   "per_stratum": {
+    "perfect": {
+     "n": 25,
+     "population": 311,
+     "better": 1.0,
+     "same": 0.0,
+     "worse": 0.0,
+     "meaning_kept": 1.0
+    },
+    "improved": {
+     "n": 50,
+     "population": 751,
+     "better": 0.99,
+     "same": 0.0,
+     "worse": 0.01,
+     "meaning_kept": 0.96
+    },
+    "lateral": {
+     "n": 48,
+     "population": 199,
+     "better": 0.875,
+     "same": 0.052,
+     "worse": 0.073,
+     "meaning_kept": 0.938
+    },
+    "harm": {
+     "n": 39,
+     "population": 347,
+     "better": 0.769,
+     "same": 0.09,
+     "worse": 0.141,
+     "meaning_kept": 0.897
+    }
+   }
+  }
+ }
 }

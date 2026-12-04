@@ -18,7 +18,7 @@ import numpy as np
 
 P = Path(r"<PROJECT>")
 PKG = P / "release/compact-gec-flan-t5"; R = P / "round2_results"; E = R / "E"
-ap = argparse.ArgumentParser(); ap.add_argument("--part", type=int); ap.add_argument("--nparts", type=int, default=1)
+ap = argparse.ArgumentParser(); ap.add_argument("--part", type=int); ap.add_argument("--nparts", type=int, default=1); ap.add_argument("--before-fix", action="store_true", help="BEA dev without the round-4 tokenisation fix (for the letter)")
 args = ap.parse_args()
 
 # ---------------------------------------------------------------- the released verifier's scorers, verbatim
@@ -71,10 +71,14 @@ def jfleg(h, tag):
     p = CACHE / ("jf_" + hashlib.sha1("\n".join(h).encode()).hexdigest() + ".json")
     if p.exists(): return json.load(open(p))
     v = V["jfleg_gleu"](h, tag); json.dump(v, open(p, "w")); return v
-def counts(system, b):
-    h = hyps(system, b); key = f"{b}|{system}|{hashlib.sha1(chr(10).join(h).encode()).hexdigest()}"
+def counts(system, b, tokfix=None):
+    """tokfix (round 4): BEA-dev counts with retok.restore_source_tokens; tokfix=False gives the pre-fix counts (old cache key),
+    used only to check that local scoring reproduces the numbers Kaggle reported."""
+    tokfix = (not args.before_fix) if tokfix is None else tokfix
+    h = hyps(system, b); sha = hashlib.sha1(chr(10).join(h).encode()).hexdigest()
+    key = f"{(V['BEA_KEY'] if tokfix else b) if b == 'bea_dev' else b}|{system}|{sha}"
     if b == "conll": return cached(key, lambda: V["conll_counts"](h, system.replace("/", "_")))
-    if b == "bea_dev": return cached(key, lambda: V["bea_counts"](h))
+    if b == "bea_dev": return cached(key, lambda: V["bea_counts"](h, tokfix=tokfix))
     if b == "c4": return cached(key, lambda: V["c4_counts"](h))
     raise ValueError(b)
 
@@ -101,7 +105,8 @@ def kaggle(system, b):
 mismatch = []
 for s in SYS:
     for b in SYS[s]:
-        k = "GLEU" if b == "jfleg" else "F05"; a_, l_ = kaggle(s, b)[k], SC[s][b][k]
+        k = "GLEU" if b == "jfleg" else "F05"; a_ = kaggle(s, b)[k]
+        l_ = prf(counts(s, b, tokfix=False))[k] if b == "bea_dev" else SC[s][b][k]       # Kaggle scored BEA dev before the fix
         if abs(a_ - l_) > 6e-4: mismatch.append((s, b, a_, l_))
 print("Kaggle vs local:", "all", sum(len(v) for v in SYS.values()), "scores reproduce" if not mismatch else mismatch)
 assert not mismatch
@@ -210,7 +215,7 @@ out["notes"] = {"margin": MARGIN, "bootstrap": B_, "pooling": "mean of per-pair 
                 "decoding": "ours: beam 5, length penalty 0.7, one refinement pass, threshold tau tuned on the essay-level "
                             "holdout (0.0 in every run); clean_s1337 / noisy_* are single-pass outputs from Notebook A",
                 "coedit": "grammarly/coedit-large, prompt 'Fix grammatical errors in this sentence: ', greedy, max_length 256"}
-json.dump(out, open(R / "E_analysis.json", "w"), indent=1)
+json.dump(out, open(R / ("E_analysis_before_tokfix.json" if args.before_fix else "E_analysis.json"), "w"), indent=1)
 
 def show(rows):
     for r in rows:
@@ -221,4 +226,4 @@ print("seed spread", json.dumps(out["seed_spread"]))
 print("budget curve", json.dumps(out["data_budget_curve_seed42"]))
 print("cleaning on", int(mask.sum()), "uncontaminated C4 pairs"); show(rows)
 print("  absolute:", {k: v["F05"] for k, v in out["cleaning_c4_uncontaminated"]["absolute"].items()})
-print("wrote", R / "E_analysis.json")
+print("wrote", R / ("E_analysis_before_tokfix.json" if args.before_fix else "E_analysis.json"))

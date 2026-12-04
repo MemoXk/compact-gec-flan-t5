@@ -1,0 +1,30 @@
+{
+ "systems": {
+  "ours": "outputs/bea_dev/E/final_e42.txt",
+  "comparator": "outputs/bea_dev/baselines/gec-t5-small-clang8.txt"
+ },
+ "comparator_model": "gotutiyan/gec-t5-small-clang8",
+ "population": {
+  "edited_by_ours": 1732,
+  "edited_by_comparator": 2218,
+  "union_excluding_round1_items": 2233,
+  "excluded_round1_sentences": 175
+ },
+ "sample_sentences": 100,
+ "items": 167,
+ "items_by_system": {
+  "ours": 74,
+  "comparator": 93
+ },
+ "sentences_edited_by_both": 67,
+ "seeds": {
+  "sentences": 2027,
+  "shuffle": 17,
+  "order": "31 + item"
+ },
+ "raters": {
+  "A": "author 1",
+  "B": "author 2",
+  "C": "external rater"
+ }
+}

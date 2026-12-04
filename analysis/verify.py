@@ -8,19 +8,28 @@ Scorers (Section 3.3 of the paper):
   conll   CoNLL-2014 test, official MaxMatch (M2) scorer (third_party/m2scorer_py3, a Python-3 port of the original);
           per-sentence counts are recovered from `m2scorer -v` and asserted to reproduce the official totals
   bea_dev BEA-2019 development, ERRANT edits per sentence against the gold M2 (best annotator per sentence, as
-          errant_compare); totals equal errant_compare's
+          errant_compare); totals equal errant_compare's. Round-4 correction: outputs were re-tokenised with spaCy,
+          which splits some benchmark tokens that a system left untouched ("'m" in "I 'm" -> "' m", "I've" ->
+          "I 've") and so created spurious edits; retok.restore_source_tokens puts such untouched source tokens back
+          before scoring (it inverts the re-tokenisation exactly on every BEA-2019 source). The blind-test files were
+          corrected the same way and resubmitted (scores before and after in the paper and in results/).
   c4      in-domain 5,000-pair C4-200M test subset (splits/c4_test_subset_5k.tsv), single-reference ERRANT
   jfleg   JFLEG test, official GLEU (keisks/jfleg eval/gleu.py, 4 references, 500 iterations); no paired test
 Comparisons (analysis/table_spec.json): paired bootstrap over sentences, 2,000 resamples, generator seeded by the
 comparison name and benchmark. A comparison with several seed pairs reports the mean paired F0.5 difference; every
-resample uses the same sentences for all pairs. Reported: difference, 95% and 90% percentile intervals, two-sided p,
-Holm-adjusted p within each table, and the TOST p for an equivalence margin of +/-0.01 F0.5.
+resample uses the same sentences for all pairs. Reported: difference, 95% and 90% percentile intervals (marginal), the
+two-sided p = 2 min(share <= 0, share >= 0) with the tail counts, the add-one p = 2 (min tail count + 1) / (B + 1),
+Holm-adjusted values of both within each table (one table id = one Holm family of the paper), and the TOST p for an
+equivalence margin of +/-0.01 F0.5. Subsets: c4_uncontaminated (626 in-domain rows) and bea_dev_nonoverlap (4,295
+BEA-2019 development rows without any exact, normalised or near-duplicate match among the training sources).
 """
 import argparse, csv, hashlib, json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from retok import restore_source_tokens   # analysis/retok.py
+BEA_KEY = "bea_dev|tokfix1"      # cache tag: BEA-dev counts computed with restore_source_tokens (round 4)
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default=str(ROOT / "data"), help="directory filled by analysis/get_data.py")
 ap.add_argument("--check", action="store_true", help="compare with results/verified/verified_scores.json")
@@ -83,9 +92,10 @@ def bea_gold():
             if f[1] not in ("noop", "UNK"): g[a].add((s, e, "" if f[2] == "-NONE-" else f[2]))
         gold.append(g or {0: set()})
     return src, gold
-def bea_counts(hyps):
+def bea_counts(hyps, tokfix=True):
     src, gold = bea_gold(); a = ann(); out = []
     for s, h, g in zip(src, hyps, gold):
+        if tokfix: h = restore_source_tokens(s, h)      # undo spurious re-tokenisation edits of untouched source tokens
         o = a.parse(s); he = {(e.o_start, e.o_end, e.c_str) for e in a.annotate(o, a.parse(h)) if e.type != "noop"}
         out.append(max(((len(he & ge), len(he - ge), len(ge - he)) for ge in g.values()), key=lambda c: (f05(*c), c[0], -c[1] - c[2])))
     return out
@@ -100,7 +110,8 @@ def c4_counts(hyps):
         h = set() if p == s else {(e.o_start, e.o_end, e.c_str) for e in a.annotate(o, a.parse(p)) if e.type != "noop"}
         out.append((len(g & h), len(h - g), len(g - h)))
     return out
-SUBSETS = {"c4_uncontaminated": ROOT / "splits" / "c4_test_subset_uncontaminated.txt"}     # row numbers into the 5k subset
+SUBSETS = {"c4_uncontaminated": ROOT / "splits" / "c4_test_subset_uncontaminated.txt",      # row numbers into the 5k subset
+           "bea_dev_nonoverlap": ROOT / "splits" / "bea_dev_nonoverlap_index.txt"}           # 4,295 dev rows without training overlap
 
 # ---------------------------------------------------------------- JFLEG (official GLEU)
 JF = DATA / "jfleg"
@@ -122,7 +133,7 @@ for system, benches in manifest.items():
     if args.only and system not in args.only: continue
     for b in benches:
         if b == "bea_test" or not have.get(b): continue
-        h = read_hyps(system, b); key = f"{b}|{system}|{hashlib.sha1(chr(10).join(h).encode()).hexdigest()}"
+        h = read_hyps(system, b); key = f"{BEA_KEY if b == 'bea_dev' else b}|{system}|{hashlib.sha1(chr(10).join(h).encode()).hexdigest()}"
         if b == "conll": c = cached(key, lambda: conll_counts(h, system.replace("/", "_")))
         elif b == "bea_dev": c = cached(key, lambda: bea_counts(h))
         elif b == "c4": c = cached(key, lambda: c4_counts(h))
@@ -155,6 +166,8 @@ def compare(name, pairs, b, mask=None):
             "ci95": [round(float(np.percentile(d, 2.5)), 6), round(float(np.percentile(d, 97.5)), 6)],
             "ci90": [round(float(np.percentile(d, 5)), 6), round(float(np.percentile(d, 95)), 6)],
             "p_two_sided": round(float(min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean()))), 4),
+            "tail_counts_le0_ge0": [int((d <= 0).sum()), int((d >= 0).sum())],
+            "p_two_sided_add_one": round(float(min(1.0, 2 * (min((d <= 0).sum(), (d >= 0).sum()) + 1) / (B_ + 1))), 4),
             "tost_p_margin_0.01": round(float(max((d <= -MARGIN).mean(), (d >= MARGIN).mean())), 4)}
 comparisons = {}
 for row in json.load(open(ROOT / "analysis" / "table_spec.json")):
@@ -168,10 +181,11 @@ for row in json.load(open(ROOT / "analysis" / "table_spec.json")):
             mask = np.zeros(len(CNT[(pairs[0][0], b)]), bool); mask[rows] = True
         comparisons[f"{row['table']}|{row['name']}|{b}"] = {"table": row["table"], **({"subset": row["subset"]} if mask is not None else {}),
                                                            **compare(row["name"], pairs, b, mask)}
-for tab in sorted({v["table"] for v in comparisons.values()}):              # Holm within each table
-    ks = sorted((k for k, v in comparisons.items() if v["table"] == tab), key=lambda k: comparisons[k]["p_two_sided"]); run = 0.0
-    for rank, k in enumerate(ks):
-        run = max(run, min(1.0, (len(ks) - rank) * comparisons[k]["p_two_sided"])); comparisons[k]["p_holm"] = round(run, 4)
+for tab in sorted({v["table"] for v in comparisons.values()}):              # Holm within each table (raw and add-one p)
+    for pk, hk in (("p_two_sided", "p_holm"), ("p_two_sided_add_one", "p_holm_add_one")):
+        ks = sorted((k for k, v in comparisons.items() if v["table"] == tab), key=lambda k: comparisons[k][pk]); run = 0.0
+        for rank, k in enumerate(ks):
+            run = max(run, min(1.0, (len(ks) - rank) * comparisons[k][pk])); comparisons[k][hk] = round(run, 4)
 result = {"scores": scores, "comparisons": comparisons}
 if args.check:
     ref = json.load(open(OUTF)); bad = []

@@ -1,0 +1,11 @@
+{
+ "tag": "noisy",
+ "apply_filters": false,
+ "filter_stats": {
+  "scanned": 1282271,
+  "kept": 1200000,
+  "drop_length": 74676,
+  "drop_identical": 7594,
+  "drop_duplicate": 1
+ }
+}
