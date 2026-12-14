@@ -1,0 +1,717 @@
+{
+ "rule": "analysis/retok.py restore_source_tokens",
+ "rule_sha256_of_file": "d3460eda3742ca39d7700ae0a572d991241b54213639fbfb326c6b14dacd39df",
+ "scorers": {
+  "development": "ERRANT 3.0.2, spaCy 3.8.14, en_core_web_sm 3.8.0 (analysis/verify.py), the same for both scorings",
+  "blind test": "CodaBench competition 10960 (official BEA-2019 blind test, ERRANT span-level correction); both submissions of a system went to the same competition and phase. The platform does not report a scorer version."
+ },
+ "systems": {
+  "final_e42": {
+   "model": {
+    "id": "P/stage2/s42",
+    "checkpoint_file": "P_stage2_s42.zip",
+    "checkpoint_sha256": "1660bb95b29645c581696f473c7e0de047139953b0cfc3fa043bcef30e34ab66",
+    "record": "10.5281/zenodo.24040753 (published 2026-11-07)"
+   },
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/E/final_e42.txt",
+     "sha256": "c9d34abbc1eb3ac2d82d5a924dd1cb6179963479b6f85de3409e272203777869",
+     "codabench_id": 1035236,
+     "submitted_zip": "bea19_test_submission_final_e42.zip",
+     "submitted_zip_sha256": "de0fd747d5763d1f6752564dac132728da689c5949b6c276ea4ec3125a600281",
+     "TP": 1991,
+     "FP": 975,
+     "FN": 2946,
+     "P": 67.13,
+     "R": 40.33,
+     "F05": 59.25,
+     "server_edits_TP+FP": 2966,
+     "errant_edits_in_file": 2966
+    },
+    "corrected": {
+     "file": "outputs/bea_test/E/final_e42.txt",
+     "sha256": "0914c1df3aec6349c6d3569a7406941e5b8aa5286b76e25e94ae6e95dd69449c",
+     "codabench_id": 1069058,
+     "submitted_zip": "bea19_test_submission_final_e42_tokfix.zip",
+     "submitted_zip_sha256": "3592e8acb9281460ebc9ca8f08d0868f9591aaa6c6408d746fb2679e45d734a2",
+     "TP": 1992,
+     "FP": 835,
+     "FN": 2946,
+     "P": 70.46,
+     "R": 40.34,
+     "F05": 61.31,
+     "server_edits_TP+FP": 2827,
+     "errant_edits_in_file": 2827
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 118,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/E/final_e42.txt",
+    "sha256": "ce47cc675d167804721c68578882b7adee39dc622786a6d91c1d905d700d541e",
+    "lines_changed_by_rule": 124,
+    "before": {
+     "P": 0.5472,
+     "R": 0.2262,
+     "F05": 0.4262,
+     "TP": 1688,
+     "FP": 1397,
+     "FN": 5773
+    },
+    "after": {
+     "P": 0.5719,
+     "R": 0.2265,
+     "F05": 0.4383,
+     "TP": 1690,
+     "FP": 1265,
+     "FN": 5771
+    }
+   }
+  },
+  "final_e1337": {
+   "model": {
+    "id": "P/stage2/s1337",
+    "checkpoint_file": "P_stage2_s1337.zip",
+    "checkpoint_sha256": "644b566e9569b370ed249b6b93e412736bb8ee626d543221ae1064e0ba1864a6",
+    "record": "10.5281/zenodo.24040753 (published 2026-11-07)"
+   },
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/E/final_e1337.txt",
+     "sha256": "7f7aa032afc0627fe6ff2a6236f4d7c258d362414f89c548a522b6926b21c1b2",
+     "codabench_id": 1035237,
+     "submitted_zip": "bea19_test_submission_final_e1337.zip",
+     "submitted_zip_sha256": "7fa6a12859cacb1f0bd73a5b4cf0070dc2ecc8c2148d56f8b62e357427e6c3e3",
+     "TP": 2022,
+     "FP": 970,
+     "FN": 2927,
+     "P": 67.58,
+     "R": 40.86,
+     "F05": 59.76,
+     "server_edits_TP+FP": 2992,
+     "errant_edits_in_file": 2992
+    },
+    "corrected": {
+     "file": "outputs/bea_test/E/final_e1337.txt",
+     "sha256": "2a2a45cf027211ed37c3ab3409a1e5d37492c2887312aa2337751ecdf463038c",
+     "codabench_id": 1069059,
+     "submitted_zip": "bea19_test_submission_final_e1337_tokfix.zip",
+     "submitted_zip_sha256": "f8a39fdbbb0b15ff3e51719884fe25e992d8b72a5c61ab5f066538706fd68dd4",
+     "TP": 2021,
+     "FP": 833,
+     "FN": 2919,
+     "P": 70.81,
+     "R": 40.91,
+     "F05": 61.78,
+     "server_edits_TP+FP": 2854,
+     "errant_edits_in_file": 2854
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 117,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/E/final_e1337.txt",
+    "sha256": "2897def521db6b0ed9e3b63d0671ff77403d59c1a5d8c6da54b91b9e4d425122",
+    "lines_changed_by_rule": 123,
+    "before": {
+     "P": 0.5479,
+     "R": 0.2299,
+     "F05": 0.4292,
+     "TP": 1715,
+     "FP": 1415,
+     "FN": 5746
+    },
+    "after": {
+     "P": 0.5721,
+     "R": 0.2301,
+     "F05": 0.441,
+     "TP": 1717,
+     "FP": 1284,
+     "FN": 5744
+    }
+   }
+  },
+  "final_e2024": {
+   "model": {
+    "id": "P/stage2/s2024",
+    "checkpoint_file": "P_stage2_s2024.zip",
+    "checkpoint_sha256": "550236a329d7aaa61b5653d4276f88064bf80c74dd96641734c17e2d51a1664f",
+    "record": "10.5281/zenodo.24040753 (published 2026-11-07)"
+   },
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/E/final_e2024.txt",
+     "sha256": "ed99f94fd1ae16c6f1263e6871a5303231664c3fcad4cd4dc7120aef084a91d2",
+     "codabench_id": 1035238,
+     "submitted_zip": "bea19_test_submission_final_e2024.zip",
+     "submitted_zip_sha256": "2b23cc0a4874f43aac2c66b0ca91f262006937afa470ffe22f2b943833405333",
+     "TP": 2002,
+     "FP": 971,
+     "FN": 2921,
+     "P": 67.34,
+     "R": 40.67,
+     "F05": 59.53,
+     "server_edits_TP+FP": 2973,
+     "errant_edits_in_file": 2973
+    },
+    "corrected": {
+     "file": "outputs/bea_test/E/final_e2024.txt",
+     "sha256": "ef9a736ed504d3b605c9de2a2f64fad11cc6840c4e7d630ede91d58fd1dd9032",
+     "codabench_id": 1069060,
+     "submitted_zip": "bea19_test_submission_final_e2024_tokfix.zip",
+     "submitted_zip_sha256": "ce3f36fcafa7aa4342222199f6872d23884aa90bc8ef593a0ca772fadf67ead8",
+     "TP": 2001,
+     "FP": 834,
+     "FN": 2913,
+     "P": 70.58,
+     "R": 40.72,
+     "F05": 61.55,
+     "server_edits_TP+FP": 2835,
+     "errant_edits_in_file": 2835
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 117,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/E/final_e2024.txt",
+    "sha256": "92a62db9d346b3f3ba3fba0faa99199679042fbdc9eacfb48319fcf1e4c18cf1",
+    "lines_changed_by_rule": 124,
+    "before": {
+     "P": 0.5479,
+     "R": 0.2262,
+     "F05": 0.4266,
+     "TP": 1688,
+     "FP": 1393,
+     "FN": 5773
+    },
+    "after": {
+     "P": 0.5727,
+     "R": 0.2265,
+     "F05": 0.4386,
+     "TP": 1690,
+     "FP": 1261,
+     "FN": 5771
+    }
+   }
+  },
+  "dedup_e42": {
+   "model": {
+    "id": "D/stage2/s42",
+    "checkpoint_file": null,
+    "note": "not archived; retrain with notebooks/R2_F_round4.ipynb"
+   },
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/F/dedup_e42.txt",
+     "sha256": "3355d0cf2232294b5ff48a67c8f0b6ce27850a0a1f9c85341d4c1697aed092f0",
+     "codabench_id": 1068999,
+     "submitted_zip": "bea19_test_submission_dedup_e42.zip",
+     "submitted_zip_sha256": "4725bb66111daf6a5b3ee14500a4b824df978416c97d6f621356bfc8dca1fe0f",
+     "TP": 2011,
+     "FP": 979,
+     "FN": 2918,
+     "P": 67.26,
+     "R": 40.8,
+     "F05": 59.54,
+     "server_edits_TP+FP": 2990,
+     "errant_edits_in_file": 2990
+    },
+    "corrected": {
+     "file": "outputs/bea_test/F/dedup_e42.txt",
+     "sha256": "464baa93458d28cf6b2435b0cc4f463ecda607079c11e9a00b31f6a7637bad8f",
+     "codabench_id": 1069055,
+     "submitted_zip": "bea19_test_submission_dedup_e42_tokfix.zip",
+     "submitted_zip_sha256": "8cc98587a056835ccc5f74ea6e8f4737edb6963068b609955cf81ba58912d5be",
+     "TP": 2012,
+     "FP": 840,
+     "FN": 2918,
+     "P": 70.55,
+     "R": 40.81,
+     "F05": 61.57,
+     "server_edits_TP+FP": 2852,
+     "errant_edits_in_file": 2852
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 117,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/F/dedup_e42.txt",
+    "sha256": "21a4909cce429f8da418eea227646f208d4a1aa7c1578535d96fa18045db6df1",
+    "lines_changed_by_rule": 123,
+    "before": {
+     "P": 0.5427,
+     "R": 0.2291,
+     "F05": 0.426,
+     "TP": 1709,
+     "FP": 1440,
+     "FN": 5752
+    },
+    "after": {
+     "P": 0.5664,
+     "R": 0.2293,
+     "F05": 0.4377,
+     "TP": 1711,
+     "FP": 1310,
+     "FN": 5750
+    }
+   }
+  },
+  "dedup_e1337": {
+   "model": {
+    "id": "D/stage2/s1337",
+    "checkpoint_file": null,
+    "note": "not archived; retrain with notebooks/R2_F_round4.ipynb"
+   },
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/F/dedup_e1337.txt",
+     "sha256": "2049c981429e5292b6519c76a8722aad69fece8355c0221c20077a565beb8777",
+     "codabench_id": 1069000,
+     "submitted_zip": "bea19_test_submission_dedup_e1337.zip",
+     "submitted_zip_sha256": "31bf02f3c69892f2eb81b95a2c98b88b538f6be18ebaf41311c5aa5a41a69d33",
+     "TP": 2038,
+     "FP": 981,
+     "FN": 2918,
+     "P": 67.51,
+     "R": 41.12,
+     "F05": 59.83,
+     "server_edits_TP+FP": 3019,
+     "errant_edits_in_file": 3019
+    },
+    "corrected": {
+     "file": "outputs/bea_test/F/dedup_e1337.txt",
+     "sha256": "6fb8eeaa321c9a9639d80ac7d68b322c74caa5b26f9c7f6c68e94543d13a6034",
+     "codabench_id": 1069056,
+     "submitted_zip": "bea19_test_submission_dedup_e1337_tokfix.zip",
+     "submitted_zip_sha256": "3bd1dd6026477443b25059de3e80708536ea9d2f6a639b56fdb028c3f81d2fbc",
+     "TP": 2039,
+     "FP": 842,
+     "FN": 2918,
+     "P": 70.77,
+     "R": 41.13,
+     "F05": 61.86,
+     "server_edits_TP+FP": 2881,
+     "errant_edits_in_file": 2881
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 117,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/F/dedup_e1337.txt",
+    "sha256": "5b260c2594ef1c533379fbf5c8716c1eb823b15d9c9a7b0c2d0eb6e5024aa702",
+    "lines_changed_by_rule": 124,
+    "before": {
+     "P": 0.5438,
+     "R": 0.2272,
+     "F05": 0.4253,
+     "TP": 1695,
+     "FP": 1422,
+     "FN": 5766
+    },
+    "after": {
+     "P": 0.5681,
+     "R": 0.2274,
+     "F05": 0.4372,
+     "TP": 1697,
+     "FP": 1290,
+     "FN": 5764
+    }
+   }
+  },
+  "dedup_e2024": {
+   "model": {
+    "id": "D/stage2/s2024",
+    "checkpoint_file": null,
+    "note": "not archived; retrain with notebooks/R2_F_round4.ipynb"
+   },
+   "decoding": "beam 5, length penalty 0.7, no-repeat 3-gram, refinement, tau 0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/F/dedup_e2024.txt",
+     "sha256": "071b685c010dbd44b5bbe52e3449378c602d2650aa7332208cb0cb47ccf45425",
+     "codabench_id": 1069001,
+     "submitted_zip": "bea19_test_submission_dedup_e2024.zip",
+     "submitted_zip_sha256": "716e9e4f6a9215a2e1ca65bb64f52a4444ee7afd204ee3fe4327f5cb5aa92101",
+     "TP": 2013,
+     "FP": 977,
+     "FN": 2912,
+     "P": 67.32,
+     "R": 40.87,
+     "F05": 59.61,
+     "server_edits_TP+FP": 2990,
+     "errant_edits_in_file": 2990
+    },
+    "corrected": {
+     "file": "outputs/bea_test/F/dedup_e2024.txt",
+     "sha256": "2a2d8c944e537c112eae7708070ecfaca390ef4ec103c6d81d00b74ba94d46e7",
+     "codabench_id": 1069057,
+     "submitted_zip": "bea19_test_submission_dedup_e2024_tokfix.zip",
+     "submitted_zip_sha256": "12167d6d96d68f2399573fad43bd48dea7539ef9bae19a3b680e627b40622b3e",
+     "TP": 2014,
+     "FP": 837,
+     "FN": 2920,
+     "P": 70.64,
+     "R": 40.82,
+     "F05": 61.64,
+     "server_edits_TP+FP": 2851,
+     "errant_edits_in_file": 2851
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 118,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/F/dedup_e2024.txt",
+    "sha256": "bac47b6699a48cf72e907dce1eb963981c32424d1b0429893b99332d2275bff1",
+    "lines_changed_by_rule": 124,
+    "before": {
+     "P": 0.5485,
+     "R": 0.226,
+     "F05": 0.4267,
+     "TP": 1686,
+     "FP": 1388,
+     "FN": 5775
+    },
+    "after": {
+     "P": 0.5732,
+     "R": 0.2262,
+     "F05": 0.4386,
+     "TP": 1688,
+     "FP": 1257,
+     "FN": 5773
+    }
+   }
+  },
+  "gec-t5-small-clang8": {
+   "model": {
+    "id": "gotutiyan/gec-t5-small-clang8",
+    "revision": "1eeccc732e04611c49883ecfd52e92d9fc32f889",
+    "revision_note": "only revision since 2024-01-27; the run did not log it"
+   },
+   "decoding": "gec_t5.generate defaults: beam 5, max_length 128, length penalty 1.0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/baselines/gec-t5-small-clang8.txt",
+     "sha256": "6344a089fc162be9d1adc759644987a6689b5b309407304ead90e55c93623b9a",
+     "codabench_id": 1069004,
+     "submitted_zip": "bea19_test_submission_gec-t5-small-clang8.zip",
+     "submitted_zip_sha256": "d884722d5cab3d0b535c965884bbf4a691f186afc4cb02b56cf872a0ea567663",
+     "TP": 2797,
+     "FP": 1252,
+     "FN": 2387,
+     "P": 69.08,
+     "R": 53.95,
+     "F05": 65.41,
+     "server_edits_TP+FP": 4049,
+     "errant_edits_in_file": 4049
+    },
+    "corrected": {
+     "file": "outputs/bea_test/baselines/gec-t5-small-clang8.txt",
+     "sha256": "455bf205a216e21d7b073ea2ced4208bca6ef3b1549b0de1be140aa7ea74097d",
+     "codabench_id": 1069063,
+     "submitted_zip": "bea19_test_submission_gec-t5-small-clang8_tokfix.zip",
+     "submitted_zip_sha256": "b5f9560a8e5153cc17ed6fed5604a958a39c6915916681bc8d761d76de84de48",
+     "TP": 2802,
+     "FP": 1125,
+     "FN": 2375,
+     "P": 71.35,
+     "R": 54.12,
+     "F05": 67.08,
+     "server_edits_TP+FP": 3927,
+     "errant_edits_in_file": 3927
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 106,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/baselines/gec-t5-small-clang8.txt",
+    "sha256": "98d063f5f1cd6cea880b3a005d9b4c6d5bc307e5cc11087e5eb4deaec0196412",
+    "lines_changed_by_rule": 103,
+    "before": {
+     "P": 0.5573,
+     "R": 0.3252,
+     "F05": 0.4877,
+     "TP": 2426,
+     "FP": 1927,
+     "FN": 5035
+    },
+    "after": {
+     "P": 0.5715,
+     "R": 0.3256,
+     "F05": 0.4965,
+     "TP": 2429,
+     "FP": 1821,
+     "FN": 5032
+    }
+   }
+  },
+  "gec-t5-base-clang8": {
+   "model": {
+    "id": "gotutiyan/gec-t5-base-clang8",
+    "revision": "54dcb1a5afab01991218d0e26f6b227ee4870187",
+    "revision_note": "only revision since 2024-01-28; the run did not log it"
+   },
+   "decoding": "gec_t5.generate defaults: beam 5, max_length 128, length penalty 1.0",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/baselines/gec-t5-base-clang8.txt",
+     "sha256": "7c6a27ebe29f3bcdd66cb3c5ec7bb33836f0f640e2c202f883b2a8f19fd6fb33",
+     "codabench_id": 1069002,
+     "submitted_zip": "bea19_test_submission_gec-t5-base-clang8.zip",
+     "submitted_zip_sha256": "67264fe802a5886eeaca612989e3402f705c91c43cd5652504d17890c6b49049",
+     "TP": 3084,
+     "FP": 1208,
+     "FN": 2217,
+     "P": 71.85,
+     "R": 58.18,
+     "F05": 68.63,
+     "server_edits_TP+FP": 4292,
+     "errant_edits_in_file": 4292
+    },
+    "corrected": {
+     "file": "outputs/bea_test/baselines/gec-t5-base-clang8.txt",
+     "sha256": "238c1b44d898e757bea10ba6aab9e758ce7d64c7a520f10ec54d0a0a7f486186",
+     "codabench_id": 1069062,
+     "submitted_zip": "bea19_test_submission_gec-t5-base-clang8_tokfix.zip",
+     "submitted_zip_sha256": "dcb2a03b7b42c3c3b9758188fa6417ea83470b148e34e4b9623732a5736463a7",
+     "TP": 3089,
+     "FP": 1081,
+     "FN": 2214,
+     "P": 74.08,
+     "R": 58.25,
+     "F05": 70.26,
+     "server_edits_TP+FP": 4170,
+     "errant_edits_in_file": 4170
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 105,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/baselines/gec-t5-base-clang8.txt",
+    "sha256": "13e65e672292ba2c19b9e859b086f706e74cfbba2fc08d7fb584479ba14f4c98",
+    "lines_changed_by_rule": 105,
+    "before": {
+     "P": 0.5896,
+     "R": 0.3556,
+     "F05": 0.521,
+     "TP": 2653,
+     "FP": 1847,
+     "FN": 4808
+    },
+    "after": {
+     "P": 0.6045,
+     "R": 0.356,
+     "F05": 0.5304,
+     "TP": 2656,
+     "FP": 1738,
+     "FN": 4805
+    }
+   }
+  },
+  "coedit-large": {
+   "model": {
+    "id": "grammarly/coedit-large",
+    "revision": "5637bcdf9d8d4419f97c8cfea36f7d35c79232b6",
+    "revision_note": "logged by the run"
+   },
+   "decoding": "greedy, max_length 256 (model card)",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/baselines/coedit-large.txt",
+     "sha256": "70dad29395e09ba687ca40ae3917ce1f1c99916804c22fa4060dca00b5a1cdbb",
+     "codabench_id": 1068998,
+     "submitted_zip": "bea19_test_submission_coedit-large.zip",
+     "submitted_zip_sha256": "aefc8a16a25952d27472b9dc87e3dda3b38a4e988b52d647aa792b0294417450",
+     "TP": 3697,
+     "FP": 3002,
+     "FN": 2403,
+     "P": 55.19,
+     "R": 60.61,
+     "F05": 56.19,
+     "server_edits_TP+FP": 6699,
+     "errant_edits_in_file": 6698
+    },
+    "corrected": {
+     "file": "outputs/bea_test/baselines/coedit-large.txt",
+     "sha256": "a2d476fcdcf26fe0e1f65665243232e9bbd341bc8d73cb81235f4074195cbaed",
+     "codabench_id": 1069054,
+     "submitted_zip": "bea19_test_submission_coedit-large_tokfix.zip",
+     "submitted_zip_sha256": "6b4685fa3e4513ce06debb6baf62d08b6fd6c479a2f7a72ba138d8aab177e484",
+     "TP": 3699,
+     "FP": 2878,
+     "FN": 2402,
+     "P": 56.24,
+     "R": 60.63,
+     "F05": 57.07,
+     "server_edits_TP+FP": 6577,
+     "errant_edits_in_file": 6576
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 108,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/baselines/coedit-large.txt",
+    "sha256": "7ccb93514033fe540aa0720209b559a76b18583701572ea7960229bd572b5dce",
+    "lines_changed_by_rule": 107,
+    "before": {
+     "P": 0.4189,
+     "R": 0.399,
+     "F05": 0.4148,
+     "TP": 2977,
+     "FP": 4130,
+     "FN": 4484
+    },
+    "after": {
+     "P": 0.4254,
+     "R": 0.3991,
+     "F05": 0.4199,
+     "TP": 2978,
+     "FP": 4022,
+     "FN": 4483
+    }
+   }
+  },
+  "qwen2.5-1.5b_fourshot": {
+   "model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "revision_note": "logged by the run"
+   },
+   "decoding": "four in-context examples, greedy (configs/qwen_baseline.json)",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/baselines/qwen2.5-1.5b_fourshot.txt",
+     "sha256": "f49e3ac9e30dc4a45c544b91c4616edec0bb79cc35ab248cd610216beba42bb4",
+     "codabench_id": 1069005,
+     "submitted_zip": "bea19_test_submission_qwen2.5-1.5b_fourshot.zip",
+     "submitted_zip_sha256": "3f056df5443788b05f24bf178fac936b09edbac4f562f8c01c401e75e3f73525",
+     "TP": 3728,
+     "FP": 7561,
+     "FN": 2559,
+     "P": 33.02,
+     "R": 59.3,
+     "F05": 36.23,
+     "server_edits_TP+FP": 11289,
+     "errant_edits_in_file": 11289
+    },
+    "corrected": {
+     "file": "outputs/bea_test/baselines/qwen2.5-1.5b_fourshot.txt",
+     "sha256": "f1beb8a787dc03c65d27fdab22725ec09eb85d31a40a36354a8a929ddfe87024",
+     "codabench_id": 1069066,
+     "submitted_zip": "bea19_test_submission_qwen2.5-1.5b_fourshot_tokfix.zip",
+     "submitted_zip_sha256": "594f5530ae8bd56b2aec5c49b9b71af10299b3671fa3b2ec55a13869c4902625",
+     "TP": 3730,
+     "FP": 7544,
+     "FN": 2558,
+     "P": 33.08,
+     "R": 59.32,
+     "F05": 36.3,
+     "server_edits_TP+FP": 11274,
+     "errant_edits_in_file": 11274
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 16,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/baselines/qwen2.5-1.5b_fourshot.txt",
+    "sha256": "d5292856556d32736d19f0585d84fdbe7dbd3b976afd7beaa766599a3e58681b",
+    "lines_changed_by_rule": 24,
+    "before": {
+     "P": 0.2438,
+     "R": 0.3837,
+     "F05": 0.263,
+     "TP": 2863,
+     "FP": 8878,
+     "FN": 4598
+    },
+    "after": {
+     "P": 0.2442,
+     "R": 0.3836,
+     "F05": 0.2634,
+     "TP": 2862,
+     "FP": 8857,
+     "FN": 4599
+    }
+   }
+  },
+  "gector-roberta-base-5k": {
+   "model": {
+    "id": "gotutiyan/gector-roberta-base-5k",
+    "revision": "adaac6fb919431fb5a038b1e449055ae638613a4",
+    "revision_note": "repository unchanged since 2026-03-07; the run logged the code commit a4a342ed7c4733a34263443b605b7edffbef7099"
+   },
+   "decoding": "keep_confidence 0.3, min_error_prob 0.6, 5 iterations",
+   "blind_test": {
+    "first": {
+     "file": "outputs/bea_test_before_fix/baselines/gector-roberta-base-5k.txt",
+     "sha256": "c8ebbb1be66bf44c4573572c743d7d1ca49b806ea6f2705e4344c9511b29d9b0",
+     "codabench_id": 1069044,
+     "submitted_zip": "bea19_test_submission_gector-roberta-base-5k.zip",
+     "submitted_zip_sha256": "51cd014f1b3d36a88821cffa718b0dafa3036cf92f47ddef4192c93f73134f2b",
+     "TP": 2998,
+     "FP": 1033,
+     "FN": 2523,
+     "P": 74.37,
+     "R": 54.3,
+     "F05": 69.25,
+     "server_edits_TP+FP": 4031,
+     "errant_edits_in_file": 4030
+    },
+    "corrected": {
+     "file": "outputs/bea_test/baselines/gector-roberta-base-5k.txt",
+     "sha256": "dfe22a0dde937c17d99c8be21bffa9574382241023000e38a0da349cb0f081d5",
+     "codabench_id": 1069064,
+     "submitted_zip": "bea19_test_submission_gector-roberta-base-5k_tokfix.zip",
+     "submitted_zip_sha256": "f093e69040ef5b6fd89ae0f5f849a8f437a273359787c229a2d3b542028fd3e1",
+     "TP": 3000,
+     "FP": 897,
+     "FN": 2517,
+     "P": 76.98,
+     "R": 54.38,
+     "F05": 71.07,
+     "server_edits_TP+FP": 3897,
+     "errant_edits_in_file": 3896
+    },
+    "corrected_file_regenerated_from_first": true,
+    "lines_changed": 116,
+    "lines_changed_in_anything_but_spaces": 0
+   },
+   "development": {
+    "file": "outputs/bea_dev/baselines/gector-roberta-base-5k.txt",
+    "sha256": "5a34eff555d3cceb732c5e8e44d9a30b76b31910389c0407e576990d51f82c1a",
+    "lines_changed_by_rule": 120,
+    "before": {
+     "P": 0.6251,
+     "R": 0.3599,
+     "F05": 0.5448,
+     "TP": 2685,
+     "FP": 1610,
+     "FN": 4776
+    },
+    "after": {
+     "P": 0.6442,
+     "R": 0.3601,
+     "F05": 0.5564,
+     "TP": 2687,
+     "FP": 1484,
+     "FN": 4774
+    }
+   }
+  }
+ }
+}

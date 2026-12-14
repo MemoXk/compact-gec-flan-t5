@@ -70,7 +70,7 @@
    "comparisons": "results/verified/verified_scores.json: keys T2|*"
   },
   "Table 3": {
-   "comparisons": "keys T3|* (one Holm family; the N+ rows are shown negated, P minus N+); T3x|* N+ vs N; T3s|* per-seed filtering; T3n|* / T3all|* the overlap paragraph (4,295 vs all 4,384 sentences)"
+   "comparisons": "keys T3|* (one Holm family; the N+ rows are shown negated, P minus N+); T3x|* N+ vs N; T3s|* per-seed filtering; T3n|* / T3all|* the 14 comparisons of the overlap paragraph (4,295 vs all 4,384 sentences)"
   },
   "Table 4": {
    "25%": [
@@ -111,7 +111,7 @@
     "grid_tau0.3": "F/var_grid_tau0.3",
     "grid_tau0.5": "F/var_grid_tau0.5"
    },
-   "comparisons": "keys T5|*, T5grid|*"
+   "comparisons": "keys T5|* (against the primary configuration), T5m|* (matched threshold and decoder effects), T5grid|*"
   },
   "Table 6": {
    "round 1": "results/human_eval/ (human_eval_results.json key tokfix_reanalysis: estimates after the correction)",

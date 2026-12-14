@@ -1272,6 +1272,8 @@ for b in BLOCKS:
 assert eq_i == len(EQS)
 cur = REF_HEAD
 for k in CITE: put(para("ref", REFS[k], whole=True))
+import sys; sys.path.insert(0, str(P_ / "round2_rescoring/tools")); from docmeta import stamp
+stamp(d, TITLE, plain(KEYWORDS).split(":", 1)[1].strip().rstrip("."))       # same properties as the response letter
 d.save(str(OUT))
 full = "\n".join(p.text for p in docx.Document(str(OUT)).paragraphs)
 assert "<<" not in full and "[@" not in full and "**" not in full, "unresolved markup"

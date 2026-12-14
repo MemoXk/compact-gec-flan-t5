@@ -1,0 +1,260 @@
+{
+ "definitions": "Round 4 (reviewer 1, comment 1): break the learner-data overlap down by match type and by correction.\n\nTraining set = the 32,314 essay-level stage-2 training pairs (Notebook E). For every evaluation sentence we report the\nstrongest match against the training SOURCES:\n  exact       identical tokenised string\n  normalised  same lower-cased letters and digits (case, spacing and punctuation ignored), >= 20 such characters\n  near        not exact/normalised; >= 6 word tokens and word-level similarity ratio >= 0.8 (difflib) to a training source\n              that shares at least two word trigrams (candidate filter)\nFor BEA-2019 development (which has references) a match 'keeps the same correction' when the training target equals\nthe development reference of annotator 0 for that sentence.\nWrites round2_results/overlap_audit_r4.json (counts, rules, index lists; no sentence text) and\nround2_results/wi_train_drop_for_dedup.txt (W&I training indices, A+B+C file order, to remove in the dedup rerun).",
+ "reference_sets": {
+  "all_WI_LOCNESS_ABC": 34308,
+  "stage2_training": 32314,
+  "holdout": 1623,
+  "removed_source_in_holdout": 371,
+  "distinct_sources_all": 33451,
+  "distinct_sources_training": 31834
+ },
+ "sets": {
+  "bea2019_dev": {
+   "sentences": 4384,
+   "exact_vs_all_34308 (round 3)": 80,
+   "exact_vs_training_32314 (round 4)": 53,
+   "difference": 27,
+   "records_behind_difference": {
+    "training_file_pairs": 300,
+    "by_status": {
+     "removed_source_in_holdout": 280,
+     "holdout": 20
+    },
+    "distinct_source_strings": 15,
+    "evaluation_sentences_shorter_than_20_letters_digits": 19,
+    "evaluation_sentences_whose_source_is_in_the_holdout": 27
+   },
+   "normalised_incl_exact_ge20_vs_all (round 3)": 25,
+   "normalised_incl_exact_ge20_vs_training": 24,
+   "normalised_check": {
+    "exact_ge20": 14,
+    "normalised_only (round 4)": 10,
+    "sum": 24
+   },
+   "round4_kinds": {
+    "exact": 53,
+    "normalised": 10,
+    "near": 26
+   },
+   "round4_any": 89,
+   "training_pairs_matched": {
+    "exact": 177,
+    "normalised": 14,
+    "near": 86,
+    "any": 256
+   }
+  },
+  "bea2019_test": {
+   "sentences": 4477,
+   "exact_vs_all_34308 (round 3)": 107,
+   "exact_vs_training_32314 (round 4)": 67,
+   "difference": 40,
+   "records_behind_difference": {
+    "training_file_pairs": 257,
+    "by_status": {
+     "removed_source_in_holdout": 241,
+     "holdout": 16
+    },
+    "distinct_source_strings": 12,
+    "evaluation_sentences_shorter_than_20_letters_digits": 30,
+    "evaluation_sentences_whose_source_is_in_the_holdout": 40
+   },
+   "normalised_incl_exact_ge20_vs_all (round 3)": 22,
+   "normalised_incl_exact_ge20_vs_training": 21,
+   "normalised_check": {
+    "exact_ge20": 8,
+    "normalised_only (round 4)": 13,
+    "sum": 21
+   },
+   "round4_kinds": {
+    "exact": 67,
+    "normalised": 13,
+    "near": 24
+   },
+   "round4_any": 104,
+   "training_pairs_matched": {
+    "exact": 233,
+    "normalised": 11,
+    "near": 75,
+    "any": 303
+   }
+  }
+ },
+ "records_behind_both_differences": {
+  "file_records": 311,
+  "by_status": {
+   "removed_source_in_holdout": 288,
+   "holdout": 23
+  },
+  "distinct_source_strings": 18,
+  "evaluation_sentence_indices": {
+   "bea2019_dev": [
+    79,
+    198,
+    393,
+    533,
+    560,
+    920,
+    1048,
+    1077,
+    1180,
+    1192,
+    1244,
+    1260,
+    1429,
+    1634,
+    1829,
+    1854,
+    2095,
+    2341,
+    2403,
+    2414,
+    2415,
+    2525,
+    2905,
+    2916,
+    3002,
+    3013,
+    3358
+   ],
+   "bea2019_test": [
+    10,
+    69,
+    103,
+    157,
+    349,
+    413,
+    453,
+    462,
+    496,
+    497,
+    923,
+    937,
+    1375,
+    1474,
+    1482,
+    1579,
+    1651,
+    1667,
+    1668,
+    1689,
+    1779,
+    1959,
+    2052,
+    2069,
+    2102,
+    2111,
+    2619,
+    2762,
+    2917,
+    3009,
+    3037,
+    3081,
+    3209,
+    3217,
+    3659,
+    3745,
+    3855,
+    3869,
+    3870,
+    4414
+   ]
+  }
+ },
+ "dedup_417": {
+  "training_pairs_removed": 417,
+  "matched_by_dev_only": 114,
+  "matched_by_test_only": 161,
+  "matched_by_both": 142,
+  "by_strongest_match": {
+   "exact": 312,
+   "normalised": 10,
+   "near": 95
+  },
+  "evaluation_sentences_with_a_match": {
+   "dev": 89,
+   "test": 104,
+   "total": 193
+  },
+  "training_pairs_matched_per_evaluation_sentence": {
+   "max": 31,
+   "evaluation_sentences_matching_exactly_one": 73,
+   "evaluation_sentences_matching_two_or_more": 120
+  },
+  "distinct_sources_among_417": 178,
+  "pairs_whose_source_is_shorter_than_20_letters_digits": 274,
+  "most_repeated_source_occurrences": [
+   21,
+   20,
+   17,
+   16,
+   14,
+   10,
+   9,
+   9,
+   8,
+   7
+  ],
+  "exact_pairs_dev": 177,
+  "exact_pairs_test": 233,
+  "exact_pairs_union": 312
+ },
+ "after_removing_417": {
+  "bea2019_dev": {
+   "evaluation_sentences": {
+    "normalised": 4,
+    "near": 14
+   },
+   "training_pairs": 24,
+   "indices": [
+    45,
+    278,
+    355,
+    560,
+    857,
+    939,
+    989,
+    1079,
+    1633,
+    1829,
+    1842,
+    1946,
+    2340,
+    2372,
+    2414,
+    2915,
+    3013,
+    3033
+   ]
+  },
+  "bea2019_test": {
+   "evaluation_sentences": {
+    "near": 12,
+    "normalised": 1
+   },
+   "training_pairs": 12,
+   "indices": [
+    10,
+    424,
+    495,
+    496,
+    687,
+    1481,
+    1667,
+    2484,
+    2762,
+    3087,
+    3216,
+    3676,
+    3869
+   ]
+  }
+ },
+ "data_files_sha256": {
+  "A.train.gold.bea19.m2": "79cf56f7bd2ab22624e0308c205722ba9e2fe9a1b9dc1df7b35c3f9dba3a8497",
+  "B.train.gold.bea19.m2": "22465faee67ca87329d5fde7555e8a24fcf6d968511b13ebf74882eccd3a836f",
+  "C.train.gold.bea19.m2": "66aea2af43dcf7e0022dcfd703743e802076149f4d6433d82b758d74e123ecd3",
+  "ABCN.dev.gold.bea19.m2": "00585234d767dac4402edfb3f341996ee4d7889eff0be341f8d693c87a90ad34",
+  "ABCN.test.bea19.orig": "2cfa640656abda93bd19e6ddbca07fb93db9057c46847057c6dab0dd3c769e20"
+ }
+}

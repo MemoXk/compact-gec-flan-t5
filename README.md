@@ -22,6 +22,16 @@ saved outputs; the corrected BEA-2019 scorer (see *Corrections*) with blind-test
 the per-rule C4 sampling counts; the essay-level bootstrap of every BEA-2019 development and CoNLL-2014 comparison; and
 the human-evaluation material of both rounds (round 2: three external raters and a comparator, `results/human_eval_round2/`).
 
+**Version 1.3.0** (final clarifications) adds: a traceable record of the BEA-2019 correction that links the original and the
+corrected output file of every blind-test system to its checkpoint, decoding settings, scorer and CodaBench submissions
+(`results/correction_record/`, checked by `analysis/verify_correction.py`); the reconciliation of the overlap counts
+(80 / 107 exact matches against all 34,308 W&I+LOCNESS pairs, 53 / 67 against the 32,314 training pairs) with the file records
+behind the difference (`results/analysis/overlap_reconciliation_r5.json`, `overlap_records_r5.tsv`); all 14 BEA-2019
+development comparisons in the overlap analysis (v1.2.0 had 13: the length-penalty contrast was missing and the learner-data
+stage used three of its four seed pairs); and the matched threshold effects for greedy and beam search. No output,
+model or split changed. The paper now rounds every score once, from its TP / FP / FN counts: the mean blind-test F0.5 of the
+primary system (0.6131, 0.6178, 0.6155; mean 0.61548) is 0.615, which the previous version of the paper printed as 0.616.
+
 ## Repository map
 
 | Path | Contents |
@@ -35,6 +45,8 @@ the human-evaluation material of both rounds (round 2: three external raters and
 | `results/verified/verified_scores.json` | Output of `analysis/verify.py`: every score and every paired comparison of the paper. |
 | `results/per_sentence_counts/` | Per-sentence TP/FP/FN behind every edit-level score (written by `verify.py`). |
 | `results/` (other) | Notebook result files (incl. CTSEG scores; no CTSEG text), trainer logs, official CodaBench results of the blind BEA-2019 test (before and after the correction), overlap audits, the essay-level bootstrap (`results/analysis/essay_bootstrap_r4.json`), C4 per-rule sampling counts, human-evaluation keys and judgments of both rounds (answers only). |
+| `results/correction_record/` | The BEA-2019 correction, system by system: checkpoint, settings, original and corrected file (SHA-256), CodaBench IDs and scores before and after. |
+| `analysis/verify_correction.py` | Regenerates every corrected blind-test file from the original one and checks the correction record. |
 | `analysis/verify.py` | Re-scores every output with the official scorers and recomputes all comparisons in `analysis/table_spec.json`. |
 | `analysis/provenance/` | The exact analysis and paper-building scripts (local paths masked). |
 | `third_party/m2scorer_py3/` | Python-3 port of the official MaxMatch (M2) scorer (GPL-2.0, see its LICENSE). |
@@ -66,6 +78,7 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 python analysis/get_data.py          # CoNLL-2014 test, W&I+LOCNESS v2.1, JFLEG (public downloads)
 python analysis/verify.py --check    # re-scores all outputs, recomputes the comparisons, compares with results/verified/
+python analysis/verify_correction.py --check   # regenerates the corrected blind-test files and checks results/correction_record/
 ```
 
 `verify.py` asserts that the per-sentence counts reproduce the official M2 totals. Comparisons are paired bootstraps
@@ -79,7 +92,7 @@ official CodaBench results (competition 10960) of every submitted file after the
 1069058-1069060 (F0.5 61.31, 61.78, 61.55), deduplicated runs 1069055-1069057, CoEdIT-large 1069054, gec-t5-base
 1069062, gec-t5-small 1069063, GECToR 1069064, Qwen2.5 4-shot 1069066. The first submissions are in
 `results/bea19_test_codabench/E_primary/` (primary: 1035236-1035238; F0.5 59.25, 59.76, 59.53) and
-`round4_first_submissions/`. Each file was produced with fixed settings and submitted once in each round.
+`round4_first_submissions/` (GECToR: 1069044). Each file was produced with fixed settings and submitted once in each round.
 
 ## Reproducing the experiments
 

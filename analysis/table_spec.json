@@ -421,597 +421,6 @@
   ]
  },
  {
-  "table": "T3n",
-  "name": "noedit_two_stage|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/nogate_e42"
-   ],
-   [
-    "E/final_e1337",
-    "E/nogate_e1337"
-   ],
-   [
-    "E/final_e2024",
-    "E/nogate_e2024"
-   ],
-   [
-    "E/noedit_s1337_e1337",
-    "E/clean_s1337_e1337"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "human_data_stage|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "final_stage1"
-   ],
-   [
-    "E/final_e1337",
-    "final_stage1"
-   ],
-   [
-    "E/final_e2024",
-    "final_stage1"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "threshold_tau0|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/final_e42_no_threshold"
-   ],
-   [
-    "E/final_e1337",
-    "E/final_e1337_no_threshold"
-   ],
-   [
-    "E/final_e2024",
-    "E/final_e2024_no_threshold"
-   ],
-   [
-    "E/nogate_e42",
-    "E/nogate_e42_no_threshold"
-   ],
-   [
-    "E/nogate_e1337",
-    "E/nogate_e1337_no_threshold"
-   ],
-   [
-    "E/nogate_e2024",
-    "E/nogate_e2024_no_threshold"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "refinement|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/final_e42_no_refinement"
-   ],
-   [
-    "E/final_e1337",
-    "E/final_e1337_no_refinement"
-   ],
-   [
-    "E/final_e2024",
-    "E/final_e2024_no_refinement"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "nplus_vs_identity_two_stage|nonoverlap",
-  "pairs": [
-   [
-    "F/nplus_e42",
-    "E/final_e42"
-   ],
-   [
-    "F/nplus_e1337",
-    "E/final_e1337"
-   ],
-   [
-    "F/nplus_e2024",
-    "E/final_e2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "budget_50_vs_25_3seeds|nonoverlap",
-  "pairs": [
-   [
-    "E/final_curve50",
-    "E/final_curve25"
-   ],
-   [
-    "F/final_curve50_s1337",
-    "F/final_curve25_s1337"
-   ],
-   [
-    "F/final_curve50_s2024",
-    "F/final_curve25_s2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "budget_100_vs_50_3seeds|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/final_curve50"
-   ],
-   [
-    "E/final_e1337",
-    "F/final_curve50_s1337"
-   ],
-   [
-    "E/final_e2024",
-    "F/final_curve50_s2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "dedup_vs_primary|nonoverlap",
-  "pairs": [
-   [
-    "F/dedup_e42",
-    "E/final_e42"
-   ],
-   [
-    "F/dedup_e1337",
-    "E/final_e1337"
-   ],
-   [
-    "F/dedup_e2024",
-    "E/final_e2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "final_vs_coedit_large|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/coedit-large"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/coedit-large"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/coedit-large"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "final_vs_gec_t5_small|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/gec-t5-small-clang8"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/gec-t5-small-clang8"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/gec-t5-small-clang8"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "final_vs_gec_t5_base|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/gec-t5-base-clang8"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/gec-t5-base-clang8"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/gec-t5-base-clang8"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "final_vs_qwen_fourshot|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/qwen2.5-1.5b_fourshot"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/qwen2.5-1.5b_fourshot"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/qwen2.5-1.5b_fourshot"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3n",
-  "name": "primary_vs_gector|nonoverlap",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/gector-roberta-base-5k"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/gector-roberta-base-5k"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/gector-roberta-base-5k"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ],
-  "subset": "bea_dev_nonoverlap"
- },
- {
-  "table": "T3all",
-  "name": "noedit_two_stage",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/nogate_e42"
-   ],
-   [
-    "E/final_e1337",
-    "E/nogate_e1337"
-   ],
-   [
-    "E/final_e2024",
-    "E/nogate_e2024"
-   ],
-   [
-    "E/noedit_s1337_e1337",
-    "E/clean_s1337_e1337"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "human_data_stage",
-  "pairs": [
-   [
-    "E/final_e42",
-    "final_stage1"
-   ],
-   [
-    "E/final_e1337",
-    "final_stage1"
-   ],
-   [
-    "E/final_e2024",
-    "final_stage1"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "threshold_tau0",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/final_e42_no_threshold"
-   ],
-   [
-    "E/final_e1337",
-    "E/final_e1337_no_threshold"
-   ],
-   [
-    "E/final_e2024",
-    "E/final_e2024_no_threshold"
-   ],
-   [
-    "E/nogate_e42",
-    "E/nogate_e42_no_threshold"
-   ],
-   [
-    "E/nogate_e1337",
-    "E/nogate_e1337_no_threshold"
-   ],
-   [
-    "E/nogate_e2024",
-    "E/nogate_e2024_no_threshold"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "refinement",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/final_e42_no_refinement"
-   ],
-   [
-    "E/final_e1337",
-    "E/final_e1337_no_refinement"
-   ],
-   [
-    "E/final_e2024",
-    "E/final_e2024_no_refinement"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "nplus_vs_identity_two_stage",
-  "pairs": [
-   [
-    "F/nplus_e42",
-    "E/final_e42"
-   ],
-   [
-    "F/nplus_e1337",
-    "E/final_e1337"
-   ],
-   [
-    "F/nplus_e2024",
-    "E/final_e2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "budget_50_vs_25_3seeds",
-  "pairs": [
-   [
-    "E/final_curve50",
-    "E/final_curve25"
-   ],
-   [
-    "F/final_curve50_s1337",
-    "F/final_curve25_s1337"
-   ],
-   [
-    "F/final_curve50_s2024",
-    "F/final_curve25_s2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "budget_100_vs_50_3seeds",
-  "pairs": [
-   [
-    "E/final_e42",
-    "E/final_curve50"
-   ],
-   [
-    "E/final_e1337",
-    "F/final_curve50_s1337"
-   ],
-   [
-    "E/final_e2024",
-    "F/final_curve50_s2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "dedup_vs_primary",
-  "pairs": [
-   [
-    "F/dedup_e42",
-    "E/final_e42"
-   ],
-   [
-    "F/dedup_e1337",
-    "E/final_e1337"
-   ],
-   [
-    "F/dedup_e2024",
-    "E/final_e2024"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "final_vs_coedit_large",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/coedit-large"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/coedit-large"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/coedit-large"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "final_vs_gec_t5_small",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/gec-t5-small-clang8"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/gec-t5-small-clang8"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/gec-t5-small-clang8"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "final_vs_gec_t5_base",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/gec-t5-base-clang8"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/gec-t5-base-clang8"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/gec-t5-base-clang8"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "final_vs_qwen_fourshot",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/qwen2.5-1.5b_fourshot"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/qwen2.5-1.5b_fourshot"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/qwen2.5-1.5b_fourshot"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
-  "table": "T3all",
-  "name": "primary_vs_gector",
-  "pairs": [
-   [
-    "E/final_e42",
-    "baselines/gector-roberta-base-5k"
-   ],
-   [
-    "E/final_e1337",
-    "baselines/gector-roberta-base-5k"
-   ],
-   [
-    "E/final_e2024",
-    "baselines/gector-roberta-base-5k"
-   ]
-  ],
-  "benchmarks": [
-   "bea_dev"
-  ]
- },
- {
   "table": "T4",
   "name": "budget_50_vs_25_3seeds",
   "pairs": [
@@ -1103,6 +512,697 @@
    [
     "F/var_beam+tau0",
     "F/var_beam+refine+tau0 (primary)"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3n",
+  "name": "final_vs_qwen_fourshot|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/qwen2.5-1.5b_fourshot"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/qwen2.5-1.5b_fourshot"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/qwen2.5-1.5b_fourshot"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "final_vs_coedit_large|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/coedit-large"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/coedit-large"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/coedit-large"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "final_vs_gec_t5_small|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/gec-t5-small-clang8"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/gec-t5-small-clang8"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/gec-t5-small-clang8"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "final_vs_gec_t5_base|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/gec-t5-base-clang8"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/gec-t5-base-clang8"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/gec-t5-base-clang8"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "primary_vs_gector|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/gector-roberta-base-5k"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/gector-roberta-base-5k"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/gector-roberta-base-5k"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "human_data_stage|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "final_stage1"
+   ],
+   [
+    "E/final_e1337",
+    "final_stage1"
+   ],
+   [
+    "E/final_e2024",
+    "final_stage1"
+   ],
+   [
+    "E/noedit_s1337_e1337",
+    "E/noedit_s1337_stage1"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "noedit_two_stage|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/nogate_e42"
+   ],
+   [
+    "E/final_e1337",
+    "E/nogate_e1337"
+   ],
+   [
+    "E/final_e2024",
+    "E/nogate_e2024"
+   ],
+   [
+    "E/noedit_s1337_e1337",
+    "E/clean_s1337_e1337"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "threshold_tau0|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_e42_no_threshold"
+   ],
+   [
+    "E/final_e1337",
+    "E/final_e1337_no_threshold"
+   ],
+   [
+    "E/final_e2024",
+    "E/final_e2024_no_threshold"
+   ],
+   [
+    "E/nogate_e42",
+    "E/nogate_e42_no_threshold"
+   ],
+   [
+    "E/nogate_e1337",
+    "E/nogate_e1337_no_threshold"
+   ],
+   [
+    "E/nogate_e2024",
+    "E/nogate_e2024_no_threshold"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "refinement|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_e42_no_refinement"
+   ],
+   [
+    "E/final_e1337",
+    "E/final_e1337_no_refinement"
+   ],
+   [
+    "E/final_e2024",
+    "E/final_e2024_no_refinement"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "length_penalty_0.7_vs_1.0|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_e42_lp1.0"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "nplus_vs_identity_two_stage|nonoverlap",
+  "pairs": [
+   [
+    "F/nplus_e42",
+    "E/final_e42"
+   ],
+   [
+    "F/nplus_e1337",
+    "E/final_e1337"
+   ],
+   [
+    "F/nplus_e2024",
+    "E/final_e2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "dedup_vs_primary|nonoverlap",
+  "pairs": [
+   [
+    "F/dedup_e42",
+    "E/final_e42"
+   ],
+   [
+    "F/dedup_e1337",
+    "E/final_e1337"
+   ],
+   [
+    "F/dedup_e2024",
+    "E/final_e2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "budget_50_vs_25_3seeds|nonoverlap",
+  "pairs": [
+   [
+    "E/final_curve50",
+    "E/final_curve25"
+   ],
+   [
+    "F/final_curve50_s1337",
+    "F/final_curve25_s1337"
+   ],
+   [
+    "F/final_curve50_s2024",
+    "F/final_curve25_s2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3n",
+  "name": "budget_100_vs_50_3seeds|nonoverlap",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_curve50"
+   ],
+   [
+    "E/final_e1337",
+    "F/final_curve50_s1337"
+   ],
+   [
+    "E/final_e2024",
+    "F/final_curve50_s2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ],
+  "subset": "bea_dev_nonoverlap"
+ },
+ {
+  "table": "T3all",
+  "name": "final_vs_qwen_fourshot",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/qwen2.5-1.5b_fourshot"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/qwen2.5-1.5b_fourshot"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/qwen2.5-1.5b_fourshot"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "final_vs_coedit_large",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/coedit-large"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/coedit-large"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/coedit-large"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "final_vs_gec_t5_small",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/gec-t5-small-clang8"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/gec-t5-small-clang8"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/gec-t5-small-clang8"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "final_vs_gec_t5_base",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/gec-t5-base-clang8"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/gec-t5-base-clang8"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/gec-t5-base-clang8"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "primary_vs_gector",
+  "pairs": [
+   [
+    "E/final_e42",
+    "baselines/gector-roberta-base-5k"
+   ],
+   [
+    "E/final_e1337",
+    "baselines/gector-roberta-base-5k"
+   ],
+   [
+    "E/final_e2024",
+    "baselines/gector-roberta-base-5k"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "human_data_stage",
+  "pairs": [
+   [
+    "E/final_e42",
+    "final_stage1"
+   ],
+   [
+    "E/final_e1337",
+    "final_stage1"
+   ],
+   [
+    "E/final_e2024",
+    "final_stage1"
+   ],
+   [
+    "E/noedit_s1337_e1337",
+    "E/noedit_s1337_stage1"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "noedit_two_stage",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/nogate_e42"
+   ],
+   [
+    "E/final_e1337",
+    "E/nogate_e1337"
+   ],
+   [
+    "E/final_e2024",
+    "E/nogate_e2024"
+   ],
+   [
+    "E/noedit_s1337_e1337",
+    "E/clean_s1337_e1337"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "threshold_tau0",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_e42_no_threshold"
+   ],
+   [
+    "E/final_e1337",
+    "E/final_e1337_no_threshold"
+   ],
+   [
+    "E/final_e2024",
+    "E/final_e2024_no_threshold"
+   ],
+   [
+    "E/nogate_e42",
+    "E/nogate_e42_no_threshold"
+   ],
+   [
+    "E/nogate_e1337",
+    "E/nogate_e1337_no_threshold"
+   ],
+   [
+    "E/nogate_e2024",
+    "E/nogate_e2024_no_threshold"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "refinement",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_e42_no_refinement"
+   ],
+   [
+    "E/final_e1337",
+    "E/final_e1337_no_refinement"
+   ],
+   [
+    "E/final_e2024",
+    "E/final_e2024_no_refinement"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "length_penalty_0.7_vs_1.0",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_e42_lp1.0"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "nplus_vs_identity_two_stage",
+  "pairs": [
+   [
+    "F/nplus_e42",
+    "E/final_e42"
+   ],
+   [
+    "F/nplus_e1337",
+    "E/final_e1337"
+   ],
+   [
+    "F/nplus_e2024",
+    "E/final_e2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "dedup_vs_primary",
+  "pairs": [
+   [
+    "F/dedup_e42",
+    "E/final_e42"
+   ],
+   [
+    "F/dedup_e1337",
+    "E/final_e1337"
+   ],
+   [
+    "F/dedup_e2024",
+    "E/final_e2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "budget_50_vs_25_3seeds",
+  "pairs": [
+   [
+    "E/final_curve50",
+    "E/final_curve25"
+   ],
+   [
+    "F/final_curve50_s1337",
+    "F/final_curve25_s1337"
+   ],
+   [
+    "F/final_curve50_s2024",
+    "F/final_curve25_s2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T3all",
+  "name": "budget_100_vs_50_3seeds",
+  "pairs": [
+   [
+    "E/final_e42",
+    "E/final_curve50"
+   ],
+   [
+    "E/final_e1337",
+    "F/final_curve50_s1337"
+   ],
+   [
+    "E/final_e2024",
+    "F/final_curve50_s2024"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T5m",
+  "name": "threshold_greedy",
+  "pairs": [
+   [
+    "F/var_greedy+tau0",
+    "F/var_greedy"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T5m",
+  "name": "threshold_beam",
+  "pairs": [
+   [
+    "F/var_beam+tau0",
+    "F/var_beam"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T5m",
+  "name": "threshold_beam_refine",
+  "pairs": [
+   [
+    "F/var_beam+refine+tau0 (primary)",
+    "F/var_grid_taunone"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T5m",
+  "name": "beam_vs_greedy_no_threshold",
+  "pairs": [
+   [
+    "F/var_beam",
+    "F/var_greedy"
+   ]
+  ],
+  "benchmarks": [
+   "bea_dev"
+  ]
+ },
+ {
+  "table": "T5m",
+  "name": "beam_vs_greedy_threshold",
+  "pairs": [
+   [
+    "F/var_beam+tau0",
+    "F/var_greedy+tau0"
    ]
   ],
   "benchmarks": [
