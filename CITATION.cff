@@ -20,3 +20,14 @@ keywords:
   - low-resource fine-tuning
   - ablation study
   - BEA-2019
+preferred-citation:
+  type: article
+  title: "What Matters for a Compact Grammatical Error Corrector? Seed-Replicated Ablations of FLAN-T5-small with Little Human Data"
+  journal: "International Journal of Intelligent Engineering and Systems"
+  status: in-press
+  year: 2026
+  authors:
+    - family-names: ElTaweel
+      given-names: Mohammed A.
+    - family-names: Negied
+      given-names: Nermin

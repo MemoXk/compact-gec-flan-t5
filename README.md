@@ -9,11 +9,36 @@ in `results/run_manifest.json`).
 Code, configurations, data splits, system outputs, per-sentence edit counts and analysis results for
 
 > M. A. ElTaweel and N. Negied, *What Matters for a Compact Grammatical Error Corrector? Seed-Replicated Ablations of
-> FLAN-T5-small with Little Human Data* (manuscript under review, 2026).
+> FLAN-T5-small with Little Human Data*, International Journal of Intelligent Engineering and Systems (accepted after
+> revision, awaiting publication).
 
 The paper asks which commonly added design choices change the accuracy of a 77M-parameter FLAN-T5-small corrector
 trained on synthetic data (C4-200M) and 32,314 human-annotated learner pairs (W&I+LOCNESS). Every number in the paper
 can be traced to a file in this repository through `results/run_manifest.json`.
+
+## Main results
+
+F0.5 from the official scorers (JFLEG: GLEU). Our row is the mean and standard deviation over three stage-2 seeds.
+
+| System | Parameters | Human-corrected training pairs | BEA-2019 test (blind) | CoNLL-2014 | JFLEG |
+|---|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct, 4-shot | 1.5B | 4 examples in the prompt | 0.363 | 0.439 | |
+| CoEdIT-large | 783M | mixture | 0.571 | 0.552 | 0.593 |
+| **Ours** | **77M** | **0.03M** | **0.615 ± 0.002** | **0.527 ± 0.002** | **0.530 ± 0.001** |
+| gec-t5-small-clang8 | 77M | 2.37M | 0.671 | 0.583 | 0.573 |
+| gec-t5-base-clang8 | 248M | 2.37M | 0.703 | 0.623 | 0.600 |
+| GECToR, RoBERTa-base | 128M | 0.60M | 0.711 | 0.632 | 0.567 |
+
+What changed the score, on BEA-2019 development:
+
+* The stage trained on human-corrected learner writing: **+0.191**. Halving that data costs 0.017.
+* A confidence threshold: +0.016.
+* Identity pairs, a refinement pass and length-penalty tuning: no F0.5 benefit.
+
+Three external raters judged an estimated 81% of the edited sentences better than the input and 13% worse. The model is
+conservative and its recall is low, so read this as a controlled study of design choices, not as a state-of-the-art corrector.
+
+## Versions
 
 **Version 1.2.0** (revision of the paper, round 4) adds: the matched-update identity control N+, three-seed budget
 curve, overlap-deduplicated stage 2 and the three-level overlap audit; GECToR as an efficient comparator; blind-test
