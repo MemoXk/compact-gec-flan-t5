@@ -73,7 +73,7 @@ primary system (0.6131, 0.6178, 0.6155; mean 0.61548) is 0.615, which the previo
 | `results/correction_record/` | The BEA-2019 correction, system by system: checkpoint, settings, original and corrected file (SHA-256), CodaBench IDs and scores before and after. |
 | `analysis/verify_correction.py` | Regenerates every corrected blind-test file from the original one and checks the correction record. |
 | `analysis/verify.py` | Re-scores every output with the official scorers and recomputes all comparisons in `analysis/table_spec.json`. |
-| `analysis/provenance/` | The exact analysis and paper-building scripts (local paths masked). |
+| `analysis/provenance/` | The exact analysis scripts (local paths masked). |
 | `third_party/m2scorer_py3/` | Python-3 port of the official MaxMatch (M2) scorer (GPL-2.0, see its LICENSE). |
 
 ### Systems in `outputs/`
